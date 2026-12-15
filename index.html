@@ -4,157 +4,618 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rug Radar Arena: Play the Market, Keep Your Wallet</title>
+<meta name="description" content="A safety-first paper trading arena for Solana Blitz v11. Spot the rug before it spots you.">
 <style>
-:root{--bg:#070b1d;--panel:#101735;--panel2:#151e47;--ink:#eef2ff;--muted:#9aa7d9;--mint:#3ef2b0;--violet:#8b7cff;--red:#ff5d73;--amber:#ffc857;--line:#26306b}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(1000px 600px at 80% -10%,#2a2370 0,transparent 60%),radial-gradient(800px 500px at 0% 110%,#063b33 0,transparent 55%),var(--bg);color:var(--ink)}
-.wrap{max-width:1120px;margin:0 auto;padding:24px 18px 48px}
-header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:12px}.mark{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--mint),var(--violet));display:grid;place-items:center;font-weight:900;color:#071022;font-size:24px}
-h1{font-size:28px;margin:0;letter-spacing:-.02em}.sub{color:var(--muted);margin-top:2px;font-size:14px}
-.pill{border:1px solid var(--line);background:rgba(16,23,53,.8);padding:8px 12px;border-radius:999px;font-size:13px;color:var(--muted)}.pill b{color:var(--mint)}
-.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:18px;margin-top:20px}@media(max-width:860px){.grid{grid-template-columns:1fr}}
-.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{background:rgba(7,11,29,.55);border:1px solid var(--line);border-radius:14px;padding:12px}.stat small{color:var(--muted);display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em}.stat strong{font-size:20px}
-.bar{height:10px;background:#0a1030;border-radius:99px;overflow:hidden;margin:14px 0 4px;border:1px solid var(--line)}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--violet));width:100%;transition:width .25s linear}
-.token{margin-top:16px;border:1px solid var(--line);border-radius:18px;padding:18px;background:rgba(7,11,29,.5)}
+:root{--bg:#05060f;--panel:#0d1026;--ink:#eef2ff;--muted:#9aa7d9;--mint:#3ef2b0;--violet:#8b7cff;--pink:#ff4fd8;--red:#ff3860;--amber:#ffc857;--cyan:#38e1ff;--line:#2a3170}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(1100px 650px at 85% -10%,#33247e 0,transparent 60%),radial-gradient(900px 600px at -10% 110%,#063b33 0,transparent 55%),radial-gradient(700px 500px at 50% 120%,#3d0a3a 0,transparent 60%),var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden}
+#bgfx{position:fixed;inset:0;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:20px 16px 56px}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px}
+.mark{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--mint),var(--violet) 60%,var(--pink));display:grid;place-items:center;font-weight:900;color:#07051a;font-size:26px;animation:pulseGlow 2.6s ease-in-out infinite}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 16px rgba(62,242,176,.5)}50%{box-shadow:0 0 34px rgba(255,79,216,.75)}}
+h1{font-size:30px;margin:0;letter-spacing:-.02em;background:linear-gradient(90deg,#fff,var(--mint),var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);margin-top:2px;font-size:14px}
+.pill{border:1px solid var(--line);background:rgba(13,16,38,.85);padding:8px 14px;border-radius:999px;font-size:13px;color:var(--muted)}
+.pill b{color:var(--mint)}
+.screen{display:none;animation:fadeUp .45s ease both}
+.screen.on{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero{text-align:center;padding:44px 10px 10px}
+.hero h2{font-size:clamp(38px,7vw,72px);margin:0;line-height:1.02;letter-spacing:-.03em}
+.hero h2 .g{background:linear-gradient(90deg,var(--mint),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h2 .p{background:linear-gradient(90deg,var(--pink),var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);max-width:640px;margin:18px auto 0;font-size:17px;line-height:1.55}
+.bigbtn{margin-top:30px;border:0;cursor:pointer;font-size:20px;font-weight:900;letter-spacing:.04em;color:#07051a;padding:18px 46px;border-radius:18px;background:linear-gradient(90deg,var(--mint),var(--cyan));box-shadow:0 12px 40px rgba(62,242,176,.45);transition:transform .15s,box-shadow .15s}
+.bigbtn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 18px 54px rgba(56,225,255,.6)}
+.bigbtn:active{transform:scale(.97)}
+.howto{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:38px auto 0;max-width:920px;text-align:left}
+@media(max-width:760px){.howto{grid-template-columns:1fr}}
+.how{background:linear-gradient(180deg,rgba(20,24,56,.9),rgba(13,16,38,.9));border:1px solid var(--line);border-radius:18px;padding:18px}
+.how .ic{font-size:28px}.how h3{margin:8px 0 6px;font-size:16px}
+.how p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+.grid{display:grid;grid-template-columns:1.7fr 1fr;gap:16px;margin-top:18px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,rgba(20,24,56,.92),rgba(13,16,38,.94));border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.hud{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+@media(max-width:640px){.hud{grid-template-columns:repeat(3,1fr)}}
+.stat{background:rgba(5,6,15,.6);border:1px solid var(--line);border-radius:14px;padding:10px 12px;position:relative;overflow:hidden}
+.stat small{color:var(--muted);display:block;font-size:10px;text-transform:uppercase;letter-spacing:.1em}
+.stat strong{font-size:20px}
+.stat .pop{position:absolute;right:8px;top:6px;font-weight:900;font-size:14px;animation:floatUp 1.1s ease both;pointer-events:none}
+@keyframes floatUp{from{opacity:0;transform:translateY(8px)}25%{opacity:1}to{opacity:0;transform:translateY(-18px)}}
+.combo{color:var(--amber);text-shadow:0 0 14px rgba(255,200,87,.8)}
+.hearts{letter-spacing:2px}
+.arena{margin-top:16px;border:1px solid var(--line);border-radius:20px;padding:18px;background:rgba(5,6,15,.55);position:relative;overflow:hidden;transition:border-color .3s,box-shadow .3s}
+.arena.boss{border-color:var(--red);box-shadow:0 0 0 1px var(--red),0 0 44px rgba(255,56,96,.4) inset,0 0 34px rgba(255,56,96,.35)}
+.arena.flash-good{box-shadow:0 0 54px rgba(62,242,176,.65) inset}
+.arena.flash-bad{box-shadow:0 0 54px rgba(255,56,96,.7) inset}
+.shake{animation:shake .5s ease}
+@keyframes shake{0%,100%{transform:none}15%{transform:translateX(-9px) rotate(-.6deg)}30%{transform:translateX(8px)}45%{transform:translateX(-6px) rotate(.5deg)}60%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
 .thead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
-.tname{font-size:26px;font-weight:800}.ticker{color:var(--mint);font-weight:700}.pitch{color:var(--muted);margin-top:4px;max-width:560px}
-.price{text-align:right}.price strong{font-size:26px}.delta{font-weight:700}.up{color:var(--mint)}.down{color:var(--red)}
-canvas{width:100%;height:110px;display:block;margin-top:10px;background:#0a1030;border:1px solid var(--line);border-radius:12px}
-.signals{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}@media(max-width:560px){.signals{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
-.sig{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:rgba(16,23,53,.7);font-size:14px}.sig small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:2px}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}.g{background:var(--mint)}.y{background:var(--amber)}.r{background:var(--red)}
-.actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:16px}
-button{cursor:pointer;border:0;border-radius:14px;padding:15px 12px;font-size:16px;font-weight:800;transition:transform .08s,filter .15s}button:hover{filter:brightness(1.1)}button:active{transform:scale(.98)}button:disabled{opacity:.45;cursor:not-allowed}
-.buy{background:var(--mint);color:#05281b}.skip{background:#232c63;color:var(--ink);border:1px solid var(--line)}.flag{background:var(--red);color:#2b060d}
-.feedback{min-height:54px;margin-top:14px;border-radius:14px;padding:13px 15px;background:rgba(7,11,29,.6);border:1px dashed var(--line);color:var(--muted);line-height:1.45}.feedback b{color:var(--ink)}
-h2{margin:0 0 10px;font-size:18px}.muted{color:var(--muted);line-height:1.55;font-size:14px}
-.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
-.badge{border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;background:rgba(7,11,29,.5);opacity:.38}.badge.on{opacity:1;border-color:var(--mint)}.badge .ic{font-size:26px}.badge small{display:block;color:var(--muted);margin-top:4px;font-size:11px;line-height:1.3}
-.log{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px;font-size:13px;color:var(--muted)}.log li{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:rgba(7,11,29,.45)}
-.start{width:100%;background:linear-gradient(90deg,var(--mint),var(--violet));color:#071022;margin-top:14px}
-footer{color:var(--muted);font-size:13px;margin-top:22px;line-height:1.6}
-.kbd{background:#0a1030;border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:1px 7px;font-size:12px}
+.avatar{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font-size:28px;font-weight:900;color:#07051a;flex:none}
+.tname{font-size:27px;font-weight:900;line-height:1.1}
+.ticker{font-weight:800}
+.pitch{color:var(--muted);margin-top:4px;max-width:540px;font-size:14px;line-height:1.45}
+.rarity{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.12em;padding:3px 10px;border-radius:999px;margin-left:8px;vertical-align:middle}
+.r-common{background:#2a3170;color:#c6cdf5}
+.r-rare{background:#0b3d5c;color:var(--cyan);box-shadow:0 0 12px rgba(56,225,255,.5)}
+.r-epic{background:#3a1660;color:#d3a6ff;box-shadow:0 0 14px rgba(168,85,247,.65)}
+.r-legendary{background:#5c3a06;color:var(--amber);box-shadow:0 0 16px rgba(255,200,87,.75)}
+.r-boss{background:#5c0a1e;color:#ff8fa8;box-shadow:0 0 18px rgba(255,56,96,.8)}
+.price{text-align:right}.price strong{font-size:28px}
+.delta{font-weight:900;font-size:17px}
+.up{color:var(--mint);text-shadow:0 0 12px rgba(62,242,176,.7)}
+.down{color:var(--red);text-shadow:0 0 12px rgba(255,56,96,.7)}
+#chart{width:100%;height:150px;display:block;margin-top:12px;background:rgba(4,6,20,.85);border:1px solid var(--line);border-radius:14px}
+.signals{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+@media(max-width:560px){.signals{grid-template-columns:1fr}}
+.sig{border:1px solid var(--line);border-radius:14px;padding:11px 13px;background:rgba(13,16,38,.75);display:flex;justify-content:space-between;gap:10px;align-items:center;transition:transform .2s,box-shadow .2s}
+.sig small{color:var(--muted);display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.sig b{font-size:15px}
+.dot{width:13px;height:13px;border-radius:50%;flex:none}
+.dot.g{background:var(--mint);box-shadow:0 0 12px var(--mint)}
+.dot.a{background:var(--amber);box-shadow:0 0 12px var(--amber)}
+.dot.r{background:var(--red);box-shadow:0 0 14px var(--red)}
+.sig.scanned{transform:scale(1.03);box-shadow:0 0 0 2px var(--cyan),0 0 24px rgba(56,225,255,.55)}
+.controls{display:flex;gap:12px;margin-top:18px;align-items:center;flex-wrap:wrap}
+.act{flex:1;min-width:130px;border:0;cursor:pointer;padding:17px 10px;border-radius:16px;font-size:18px;font-weight:900;letter-spacing:.03em;color:#07051a;transition:transform .12s,filter .12s}
+.act:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.act:active{transform:scale(.96)}
+.act:disabled{opacity:.45;cursor:default;transform:none}
+.act.buy{background:linear-gradient(90deg,var(--mint),#7dffce);box-shadow:0 10px 30px rgba(62,242,176,.4)}
+.act.skip{background:linear-gradient(90deg,#8fa0e8,#c6cdf5);box-shadow:0 10px 30px rgba(143,160,232,.35)}
+.act.flag{background:linear-gradient(90deg,var(--red),var(--pink));color:#fff;box-shadow:0 10px 30px rgba(255,56,96,.45)}
+.act small{display:block;font-size:11px;font-weight:700;opacity:.75;margin-top:2px}
+.ring{position:relative;width:76px;height:76px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .t{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-size:20px}
+.ring.danger .t{color:var(--red)}
+.powers{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.power{flex:1;min-width:140px;border:1px dashed var(--line);background:rgba(13,16,38,.7);color:var(--ink);border-radius:14px;padding:11px;cursor:pointer;font-weight:800;font-size:14px;transition:all .15s}
+.power:hover:not(:disabled){border-color:var(--cyan);box-shadow:0 0 18px rgba(56,225,255,.35);transform:translateY(-2px)}
+.power:disabled{opacity:.4;cursor:default}
+.power small{display:block;color:var(--muted);font-weight:600;margin-top:2px}
+.verdict{margin-top:16px;border-radius:16px;padding:16px 18px;display:none;line-height:1.55}
+.verdict.on{display:block;animation:fadeUp .35s ease both}
+.verdict.good{background:rgba(62,242,176,.1);border:1px solid rgba(62,242,176,.55)}
+.verdict.bad{background:rgba(255,56,96,.1);border:1px solid rgba(255,56,96,.55)}
+.verdict.mid{background:rgba(255,200,87,.09);border:1px solid rgba(255,200,87,.5)}
+.verdict h3{margin:0 0 6px;font-size:19px}
+.verdict p{margin:0;color:#d7ddff}
+.nextbtn{margin-top:14px;border:0;cursor:pointer;font-weight:900;font-size:16px;padding:13px 30px;border-radius:14px;color:#07051a;background:linear-gradient(90deg,var(--amber),#ffe29a);box-shadow:0 10px 28px rgba(255,200,87,.4)}
+.side h3{margin:2px 0 12px;font-size:15px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.lbrow{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:12px;border:1px solid transparent;transition:all .4s}
+.lbrow.me{background:rgba(62,242,176,.1);border-color:rgba(62,242,176,.5)}
+.lbrow .rk{font-weight:900;width:26px;color:var(--muted)}
+.lbrow .nm{flex:1;font-weight:700}
+.lbrow .sc{font-weight:900}
+.lbrow .tag{font-size:10px;color:var(--muted)}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.badge{border:1px solid var(--line);border-radius:14px;padding:11px 6px;text-align:center;background:rgba(5,6,15,.55);opacity:.38;filter:grayscale(1);transition:all .4s}
+.badge.got{opacity:1;filter:none;border-color:var(--amber);box-shadow:0 0 18px rgba(255,200,87,.35)}
+.badge .ic{font-size:24px}
+.badge small{display:block;font-size:10px;color:var(--muted);margin-top:4px;line-height:1.3}
+.log{max-height:230px;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.logrow{font-size:13px;color:#d7ddff;border:1px solid var(--line);border-radius:11px;padding:8px 11px;background:rgba(5,6,15,.5);animation:fadeUp .3s ease both}
+.logrow b.g{color:var(--mint)}.logrow b.r{color:var(--red)}.logrow b.a{color:var(--amber)}
+.modal{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:rgba(3,4,12,.82);backdrop-filter:blur(6px);padding:18px}
+.modal.on{display:grid}
+.modalbox{max-width:520px;width:100%;text-align:center;background:linear-gradient(180deg,#1a1f4d,#0d1026);border:1px solid var(--violet);border-radius:26px;padding:30px 24px;box-shadow:0 0 70px rgba(139,124,255,.55);animation:popIn .4s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes popIn{from{opacity:0;transform:scale(.8) translateY(30px)}to{opacity:1;transform:none}}
+.pack{width:190px;height:260px;margin:18px auto;border-radius:20px;cursor:pointer;position:relative;background:linear-gradient(150deg,var(--violet),var(--pink) 55%,var(--amber));display:grid;place-items:center;box-shadow:0 24px 60px rgba(255,79,216,.45);transition:transform .2s;overflow:hidden}
+.pack:hover{transform:rotate(-2deg) scale(1.04)}
+.pack:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 18px,rgba(255,255,255,.14) 18px 20px)}
+.pack .inner{position:relative;text-align:center;color:#fff}
+.pack .big{font-size:56px}
+.pack .pt{font-weight:900;letter-spacing:.14em;font-size:15px}
+.pack.ripping{animation:rip .7s ease both}
+@keyframes rip{0%{transform:scale(1)}30%{transform:scale(1.08) rotate(2deg)}55%{transform:scale(.94) rotate(-3deg)}100%{transform:scale(1.25);opacity:0;filter:blur(4px)}}
+.reveal{display:none}
+.reveal.on{display:block;animation:popIn .5s cubic-bezier(.2,1.6,.4,1) both}
+.reveal .ic{font-size:74px;filter:drop-shadow(0 0 26px rgba(255,200,87,.8))}
+.proof{margin-top:16px}
+.proof code{color:var(--cyan);font-size:12px;word-break:break-all}
+.proof p{color:var(--muted);font-size:14px;line-height:1.55}
+.proof button{border:1px solid var(--violet);background:rgba(139,124,255,.14);color:var(--ink);font-weight:800;padding:11px 20px;border-radius:12px;cursor:pointer;margin:4px 6px 4px 0}
+.proof button:hover{background:rgba(139,124,255,.3)}
+.proofout{font-size:13px;color:#d7ddff;margin-top:10px;line-height:1.7}
+.proofout a{color:var(--cyan)}
+.final{text-align:center;padding:36px 10px}
+.final .score{font-size:clamp(52px,10vw,92px);font-weight:900;background:linear-gradient(90deg,var(--mint),var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.ranktitle{font-size:24px;font-weight:900;margin-top:8px}
+footer{color:var(--muted);font-size:13px;text-align:center;margin-top:34px;line-height:1.6}
+.kbd{border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:1px 7px;font-size:12px;background:rgba(13,16,38,.9)}
 </style>
 </head>
 <body>
+<canvas id="bgfx"></canvas>
 <div class="wrap">
 <header>
-  <div class="logo"><div class="mark">S</div><div>
-    <h1>Rug Radar Arena</h1>
-    <div class="sub">Play the market. Keep your wallet. A safety-first trading game on Solana.</div>
-  </div></div>
-  <div class="pill">Fake balance only. <b>No real money. No wallet needed to play.</b></div>
+  <div class="logo"><div class="mark">S</div><div><h1>Rug Radar Arena</h1><div class="sub">Play the market. Keep your wallet.</div></div></div>
+  <div class="pill">Solana Blitz v11 · <b>Entertainment Finance</b></div>
 </header>
-
-<div class="grid">
-<section class="card">
-  <div class="stats">
-    <div class="stat"><small>Paper balance</small><strong id="balance">1,000</strong> USDC</div>
-    <div class="stat"><small>Round</small><strong id="round">0 / 8</strong></div>
-    <div class="stat"><small>Score</small><strong id="score">0</strong></div>
-    <div class="stat"><small>Streak</small><strong id="streak">0</strong></div>
-  </div>
-  <div class="bar"><i id="timer"></i></div>
-  <div class="muted" id="timerText">Each token gives you 12 seconds. Read the signals, then decide.</div>
-
-  <div class="token" id="tokenCard">
-    <div class="thead">
-      <div><div class="tname" id="tName">Ready when you are</div><div class="ticker" id="tTicker">$RADAR</div>
-      <div class="pitch" id="tPitch">Eight tokens will trend in real time. Some are legit, some are traps. Buy the clean ones, skip the noise, flag the rugs.</div></div>
-      <div class="price"><strong id="tPrice">$0.0000</strong><div class="delta" id="tDelta">live feed idle</div></div>
+<section id="scr-menu" class="screen on">
+  <div class="hero">
+    <h2>Spot the rug<br><span class="g">before it</span> <span class="p">spots you.</span></h2>
+    <p>Ten rounds. Live ticking tokens. Four safety signals. Seconds to decide: buy the legit launch, skip the noise, or flag the rug and collect the bounty. Build combos, rip badge packs, survive the boss rounds, and climb the arena leaderboard. Paper money only, real lessons.</p>
+    <button class="bigbtn" id="btn-start">ENTER THE ARENA</button>
+    <div class="howto">
+      <div class="how"><div class="ic">📡</div><h3>Read the signals</h3><p>Mint authority, liquidity lock, holder concentration, fee stack. Green is calm, amber is a question, red is a warning siren.</p></div>
+      <div class="how"><div class="ic">🔥</div><h3>Chain the combo</h3><p>Correct calls stack a streak multiplier up to x5. Speed pays bonus points. Boss rounds pay double and bite harder.</p></div>
+      <div class="how"><div class="ic">🎴</div><h3>Rip the packs</h3><p>Every three correct calls earns a badge pack. Rip it open for collectible safety badges and power-ups: Shield, Scanner, Freeze.</p></div>
     </div>
-    <canvas id="chart" width="900" height="220"></canvas>
-    <div class="signals" id="signals"></div>
+    <p style="margin-top:26px">Keys: <span class="kbd">B</span> buy · <span class="kbd">S</span> skip · <span class="kbd">F</span> flag · <span class="kbd">1</span> <span class="kbd">2</span> <span class="kbd">3</span> power-ups</p>
+    <p id="best-line"></p>
   </div>
-
-  <div class="actions">
-    <button class="buy" id="buyBtn" disabled>Buy 100 paper USDC</button>
-    <button class="skip" id="skipBtn" disabled>Skip</button>
-    <button class="flag" id="flagBtn" disabled>Flag as rug</button>
-  </div>
-  <div class="feedback" id="feedback"><b>How scoring works:</b> correct calls earn points and protect your paper balance. Buying a rug hurts. Flagging a real rug pays a bounty. Keys: <span class="kbd">B</span> buy, <span class="kbd">S</span> skip, <span class="kbd">F</span> flag.</div>
-  <button class="start" id="startBtn">Start the arena</button>
 </section>
-
-<aside>
-  <section class="card">
-    <h2>Safety badges to collect</h2>
-    <div class="muted">Badges are the collectibles. Earn them with good calls, not with deposits.</div>
-    <div class="badges" id="badges"></div>
-  </section>
-  <section class="card" style="margin-top:18px">
-    <h2>Round log</h2>
-    <ul class="log" id="log"><li>No rounds yet. Your calls will appear here with the lesson behind each token.</li></ul>
-  </section>
-  <section class="card" style="margin-top:18px">
-    <h2>Built for real-time Solana</h2>
-    <div class="muted">This MVP runs fully in the browser so anyone can demo it in seconds. The production path maps each mechanic to MagicBlock: Ephemeral Rollups for zero-fee, real-time round state, VRF for provably fair token draws and badge drops, and privacy for hidden hands in versus mode. See the README for the architecture.</div>
-  </section>
-</aside>
+<section id="scr-game" class="screen">
+  <div class="grid">
+    <div class="card">
+      <div class="hud">
+        <div class="stat"><small>Round</small><strong id="h-round">1/10</strong></div>
+        <div class="stat" id="stat-score"><small>Score</small><strong id="h-score">0</strong></div>
+        <div class="stat"><small>Combo</small><strong class="combo" id="h-combo">x1</strong></div>
+        <div class="stat"><small>Paper USDC</small><strong id="h-bal">1,000</strong></div>
+        <div class="stat"><small>Lives</small><strong class="hearts" id="h-lives">❤️❤️❤️</strong></div>
+      </div>
+      <div class="arena" id="arena">
+        <div class="thead">
+          <div style="display:flex;gap:14px;align-items:flex-start">
+            <div class="avatar" id="t-avatar">?</div>
+            <div>
+              <div class="tname"><span id="t-name">Token</span><span class="rarity r-common" id="t-rarity">COMMON</span></div>
+              <div class="ticker" id="t-ticker">$TKN</div>
+              <div class="pitch" id="t-pitch"></div>
+            </div>
+          </div>
+          <div class="price"><strong id="t-price">$0.00</strong><div class="delta up" id="t-delta">+0.0%</div></div>
+        </div>
+        <canvas id="chart" width="900" height="300"></canvas>
+        <div class="signals" id="signals"></div>
+        <div class="controls">
+          <div class="ring" id="ring">
+            <svg width="76" height="76"><circle cx="38" cy="38" r="32" stroke="#2a3170" stroke-width="7" fill="none"/><circle id="ring-arc" cx="38" cy="38" r="32" stroke="#3ef2b0" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="0"/></svg>
+            <div class="t" id="ring-t">12</div>
+          </div>
+          <button class="act buy" id="btn-buy">BUY<small>ride the launch · B</small></button>
+          <button class="act skip" id="btn-skip">SKIP<small>not my trade · S</small></button>
+          <button class="act flag" id="btn-flag">FLAG RUG<small>collect bounty · F</small></button>
+        </div>
+        <div class="powers">
+          <button class="power" id="pw-shield">🛡️ Shield x0<small>blocks one rug loss · key 1</small></button>
+          <button class="power" id="pw-scan">🔍 Scanner x0<small>reveals the worst signal · key 2</small></button>
+          <button class="power" id="pw-freeze">🧊 Freeze x0<small>adds 4 seconds · key 3</small></button>
+        </div>
+        <div class="verdict" id="verdict"><h3 id="v-title"></h3><p id="v-body"></p><button class="nextbtn" id="btn-next">NEXT ROUND</button></div>
+      </div>
+    </div>
+    <div>
+      <div class="card side"><h3>🏆 Arena leaderboard</h3><div id="lb"></div></div>
+      <div class="card side" style="margin-top:16px"><h3>🎴 Safety badges</h3><div class="badges" id="badges"></div></div>
+      <div class="card side" style="margin-top:16px"><h3>📜 Round log</h3><div class="log" id="log"></div></div>
+    </div>
+  </div>
+</section>
+<section id="scr-final" class="screen">
+  <div class="final">
+    <div class="sub">FINAL SCORE</div>
+    <div class="score" id="f-score">0</div>
+    <div class="ranktitle" id="f-rank"></div>
+    <p id="f-summary" style="color:var(--muted);max-width:560px;margin:14px auto;line-height:1.6"></p>
+    <div class="card side" style="max-width:460px;margin:20px auto;text-align:left"><h3>🏆 Final leaderboard</h3><div id="lb-final"></div></div>
+    <button class="bigbtn" id="btn-again">PLAY AGAIN</button>
+    <div><button class="nextbtn" id="btn-share" style="margin-top:16px">COPY SHARE TEXT</button></div>
+  </div>
+</section>
+<div class="card proof">
+  <h3 style="margin:2px 0 8px">⚡ MagicBlock devnet proof panel <span style="color:var(--muted);font-size:13px">(optional, devnet only, no real funds)</span></h3>
+  <p>The arena runs instantly in paper mode. This panel checks the live MagicBlock devnet stack the production version settles on: Ephemeral Rollup endpoints, the VRF program and its oracle queue. Connect a wallet to see your devnet balance. Nothing here signs or spends anything.</p>
+  <button id="btn-wallet">Connect wallet (devnet)</button>
+  <button id="btn-proof">Check ER + VRF status</button>
+  <div class="proofout" id="proofout"></div>
 </div>
-<footer>Rug Radar Arena is an educational game. Token names, prices, and signals in this demo are fictional teaching scenarios, not financial advice and not real assets. Built by Sarahhh Builds for Solana Blitz v11, theme Play the Market: Entertainment Finance.</footer>
+<footer>All tokens, prices and rivals are fictional teaching scenarios. Paper money only, not financial advice.<br>Built by Sarahhh Builds (@SarahhhBuilds) for Solana Blitz v11, theme Play the Market: Entertainment Finance.</footer>
 </div>
-
+<div class="modal" id="pack-modal">
+  <div class="modalbox">
+    <h2 style="margin:0">🎴 Badge pack earned</h2>
+    <p style="color:var(--muted)">Three correct calls. Rip it open.</p>
+    <div class="pack" id="pack"><div class="inner"><div class="big">🎴</div><div class="pt">SAFETY PACK</div><div style="font-size:12px;opacity:.85">tap to rip</div></div></div>
+    <div class="reveal" id="reveal"><div class="ic" id="reveal-ic">🏅</div><h3 id="reveal-title" style="margin:8px 0 4px"></h3><p id="reveal-body" style="color:var(--muted);margin:0"></p>
+    <button class="nextbtn" id="btn-pack-done">COLLECT</button></div>
+  </div>
+</div>
 <script>
-const TOKENS=[
-{name:"Solana Cat Reserve",ticker:"$SCAT",pitch:"A community cat coin with locked liquidity and a public treasury wallet.",price:.42,vol:.05,truth:"legit",move:.38,signals:[["Mint authority","Revoked","g"],["Liquidity","Locked for 12 months","g"],["Top 10 holders","18 percent of supply","g"],["Fee stack","0.3 percent swap fee, no hidden tax","g"]],lesson:"Clean setup: revoked mint, locked liquidity, spread holders. This is what a buyable chart looks like."},
-{name:"Moon Lambo Turbo",ticker:"$MLT",pitch:"Influencer launch promising 100x by Friday. Marketing wallet is very active.",price:1.85,vol:.16,truth:"rug",move:-.92,signals:[["Mint authority","Still active","r"],["Liquidity","Unlocked, 4,000 USD pool","r"],["Top 10 holders","71 percent of supply","r"],["Fee stack","12 percent sell tax","r"]],lesson:"Classic rug: active mint, tiny unlocked pool, concentrated holders, punitive sell tax. Flag it and take the bounty."},
-{name:"Quiet Stable Yield",ticker:"$QSY",pitch:"Boring savings token from a known team. Slow growth, clear docs.",price:1.02,vol:.015,truth:"legit",move:.12,signals:[["Mint authority","Revoked","g"],["Liquidity","Deep pool, locked","g"],["Top 10 holders","24 percent of supply","g"],["Fee stack","0.1 percent, disclosed","g"]],lesson:"Boring is beautiful. Deep liquidity and disclosed fees beat hype every time."},
-{name:"Copycat Jupiter",ticker:"$JUP2",pitch:"Looks like a famous aggregator token. The logo is almost identical.",price:.67,vol:.12,truth:"rug",move:-.85,signals:[["Mint address","Does not match the official site","r"],["Liquidity","Unlocked","r"],["Top 10 holders","58 percent of supply","r"],["Socials","Created 2 days ago","y"]],lesson:"Impersonation token. The ticker and logo mean nothing. The mint address is the identity, and this one does not match."},
-{name:"Seeker Game Gem",ticker:"$GEM",pitch:"In-game currency for a mobile game with real players and a public roadmap.",price:.09,vol:.08,truth:"legit",move:.27,signals:[["Mint authority","Revoked","g"],["Liquidity","Locked for 6 months","g"],["Top 10 holders","31 percent of supply","y"],["Utility","Spendable in a live game","g"]],lesson:"Real utility plus locked liquidity. Holder concentration is worth watching, but the setup is honest."},
-{name:"Free Airdrop Claim",ticker:"$CLAIM",pitch:"You won a surprise airdrop. Connect and sign to claim before the timer ends.",price:.25,vol:.2,truth:"rug",move:-.97,signals:[["Claim site","Asks for a blind signature","r"],["Mint authority","Active","r"],["Liquidity","Almost zero","r"],["Urgency","Countdown pressure","r"]],lesson:"Phishing pattern. Surprise airdrops plus blind signatures drain wallets. Never sign what you cannot read."},
-{name:"Data Dashboard DAO",ticker:"$DATA",pitch:"Governance token for an analytics tool. Treasury and votes are public.",price:2.4,vol:.04,truth:"legit",move:.18,signals:[["Mint authority","Revoked","g"],["Liquidity","Locked, healthy depth","g"],["Top 10 holders","27 percent of supply","g"],["Transparency","Public treasury reports","g"]],lesson:"Transparent treasury, public governance, locked liquidity. A calm, checkable project."},
-{name:"Guaranteed 5 Percent Daily",ticker:"$G5D",pitch:"Fixed daily returns, paid from new deposits. Referral bonuses for recruiters.",price:.5,vol:.1,truth:"rug",move:-.9,signals:[["Returns","Guaranteed, unrealistic","r"],["Liquidity","Controlled by the team","r"],["Top 10 holders","83 percent of supply","r"],["Model","Pays old users with new money","r"]],lesson:"Ponzi math. Guaranteed daily returns are the loudest red flag in crypto. Flag it."}
-];
-const BADGES=[["radar","Radar Eye","Flag 2 rugs"],["diamond","Diamond Hands","Buy 2 legit tokens"],["calm","Cool Head","Skip a trap token"],["streak","On Fire","3 correct calls in a row"],["vault","Vault Keeper","Finish above 1,000 paper USDC"],["perfect","Perfect Run","8 correct calls"]];
-let order=[],idx=-1,balance=1000,score=0,streak=0,correct=0,flags=0,buys=0,skipsTrap=0,timerId=null,tickId=null,timeLeft=12,series=[],cur=null,locked=true;
+"use strict";
 const $=id=>document.getElementById(id);
-function fmt(n){return n.toLocaleString("en-US",{maximumFractionDigits:0})}
-function renderBadges(){const on={radar:flags>=2,diamond:buys>=2,calm:skipsTrap>=1,streak:streak>=3,vault:idx>=order.length&&balance>1000,perfect:correct===8};
-$("badges").innerHTML=BADGES.map(b=>`<div class="badge ${on[b[0]]?"on":""}"><div class="ic">${{radar:"◎",diamond:"◆",calm:"☮",streak:"♨",vault:"⬣",perfect:"★"}[b[0]]}</div><b>${b[1]}</b><small>${b[2]}</small></div>`).join("")}
-function stats(){$("balance").textContent=fmt(balance);$("round").textContent=Math.min(idx+1,8)+" / 8";$("score").textContent=score;$("streak").textContent=streak;renderBadges()}
-function draw(){const c=$("chart"),x=c.getContext("2d");x.clearRect(0,0,c.width,c.height);if(series.length<2)return;
-const mn=Math.min(...series),mx=Math.max(...series),pad=(mx-mn)*.15||.01;
-x.strokeStyle="#26306b";for(let i=1;i<4;i++){x.beginPath();x.moveTo(0,c.height*i/4);x.lineTo(c.width,c.height*i/4);x.stroke()}
-x.beginPath();series.forEach((p,i)=>{const px=i/(series.length-1)*c.width,py=c.height-((p-mn+pad)/(mx-mn+2*pad))*c.height;i?x.lineTo(px,py):x.moveTo(px,py)});
-x.strokeStyle=series[series.length-1]>=series[0]?"#3ef2b0":"#ff5d73";x.lineWidth=4;x.lineJoin="round";x.stroke();
-x.lineTo(c.width,c.height);x.lineTo(0,c.height);x.closePath();x.fillStyle="rgba(139,124,255,.16)";x.fill()}
-function setButtons(v){["buyBtn","skipBtn","flagBtn"].forEach(id=>$(id).disabled=!v);locked=!v}
-function next(){idx++;clearInterval(timerId);clearInterval(tickId);
-if(idx>=order.length){finish();return}
-cur=order[idx];series=[cur.price];timeLeft=12;
-$("tName").textContent=cur.name;$("tTicker").textContent=cur.ticker;$("tPitch").textContent=cur.pitch;
-$("signals").innerHTML=cur.signals.map(s=>`<div class="sig"><small>${s[0]}</small><span class="dot ${s[2]}"></span>${s[1]}</div>`).join("");
-$("feedback").innerHTML="<b>Read the signals.</b> Green is healthy, amber is caution, red is danger. Decide before the bar empties.";
-setButtons(true);stats();tickPrice();
-tickId=setInterval(tickPrice,450);
-timerId=setInterval(()=>{timeLeft-=.25;$("timer").style.width=(timeLeft/12*100)+"%";$("timerText").textContent=timeLeft.toFixed(0)+" seconds left in this round.";
-if(timeLeft<=0)decide("skip",true)},250)}
-function tickPrice(){const last=series[series.length-1];const drift=cur.move/26;const p=Math.max(.0001,last*(1+drift+(Math.random()-.5)*cur.vol));series.push(p);if(series.length>40)series.shift();
-$("tPrice").textContent="$"+p.toFixed(4);const d=(p/cur.price-1)*100;const el=$("tDelta");el.textContent=(d>=0?"+":"")+d.toFixed(1)+" percent this round";el.className="delta "+(d>=0?"up":"down");draw()}
-function decide(action,timeout=false){if(locked)return;setButtons(false);clearInterval(timerId);clearInterval(tickId);
-const legit=cur.truth==="legit";let pts=0,delta=0,verdict="";
-if(action==="buy"&&legit){pts=150;delta=Math.round(100*cur.move);buys++;verdict="Good buy."}
-else if(action==="buy"&&!legit){pts=-100;delta=Math.round(100*cur.move);verdict="You bought the trap."}
-else if(action==="flag"&&!legit){pts=200;delta=25;flags++;verdict="Rug flagged. Bounty paid."}
-else if(action==="flag"&&legit){pts=-50;verdict="False alarm. That one was legit."}
-else if(action==="skip"&&!legit){pts=80;skipsTrap++;verdict=timeout?"Time out, but skipping saved you.":"Smart skip."}
-else{pts=20;verdict="Safe skip, small opportunity cost."}
-const good=pts>=80;correct+=good?1:0;streak=good?streak+1:0;score+=pts;balance+=delta;
-$("feedback").innerHTML=`<b>${verdict}</b> ${cur.lesson} <b>${pts>=0?"+":""}${pts} points${delta?`, ${delta>=0?"+":""}${delta} paper USDC`:""}.</b>`;
-const li=document.createElement("li");li.textContent=`${cur.ticker} ${cur.name}: ${action}${timeout?" (timeout)":""} -> ${verdict} ${pts>=0?"+":""}${pts} pts`;
-const log=$("log");if(idx===0)log.innerHTML="";log.prepend(li);stats();
-setTimeout(next,3400)}
-function finish(){setButtons(false);$("timer").style.width="0%";$("timerText").textContent="Arena complete.";
-$("tName").textContent=balance>1000?"You beat the market":"The market wins this time";$("tTicker").textContent="$RADAR";
-$("tPitch").textContent=`Final paper balance ${fmt(balance)} USDC, score ${score}, ${correct} of 8 strong calls. In real markets the same checks protect real money: verify the mint, check liquidity locks, watch holder concentration, read the fee stack, never sign blind.`;
-$("signals").innerHTML="";$("feedback").innerHTML="<b>Share your result</b> and challenge a friend. Same seed, same tokens, better radar wins.";
-$("startBtn").textContent="Play again";$("startBtn").disabled=false;stats()}
-$("startBtn").onclick=()=>{order=[...TOKENS].sort(()=>Math.random()-.5);idx=-1;balance=1000;score=0;streak=0;correct=0;flags=0;buys=0;skipsTrap=0;$("log").innerHTML="";$("startBtn").disabled=true;$("startBtn").textContent="Arena running";next()};
-$("buyBtn").onclick=()=>decide("buy");$("skipBtn").onclick=()=>decide("skip");$("flagBtn").onclick=()=>decide("flag");
-document.addEventListener("keydown",e=>{if(locked)return;const k=e.key.toLowerCase();if(k==="b")decide("buy");if(k==="s")decide("skip");if(k==="f")decide("flag")});
-stats();series=[.42,.45,.44,.5,.55,.52,.6];draw();
+const fmt=n=>Math.round(n).toLocaleString("en-US");
+const rand=(a,b)=>a+Math.random()*(b-a);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* ---------- Token scenarios: legit launches vs rug traps ---------- */
+const TOKENS=[
+{name:"Orbit Pay",tick:"ORBP",icon:"🛰️",hue:160,legit:true,rarity:"rare",pitch:"QR payments for travelers, live product, doxxed team, audited contracts.",sig:[["Mint authority","Revoked","g"],["Liquidity lock","12 months","g"],["Top 10 holders","18%","g"],["Fee stack","0.3% flat","g"]],lesson:"Clean sweep: revoked mint, locked liquidity, spread holders, honest fees. This is what a real launch looks like."},
+{name:"MoonFrog Turbo",tick:"MFROG2",icon:"🐸",hue:280,legit:false,rarity:"common",pitch:"1000x guaranteed, presale ends in 10 minutes, trust the frog.",sig:[["Mint authority","Active, 1 wallet","r"],["Liquidity lock","None","r"],["Top 10 holders","81%","r"],["Fee stack","Hidden 12% sell","r"]],lesson:"Active mint plus unlocked liquidity plus 81 percent insider supply. The dev can print, dump, and vanish in one block."},
+{name:"Sprout Save",tick:"SPRT",icon:"🌱",hue:130,legit:true,rarity:"common",pitch:"Round-up savings app, spare change into stablecoins, withdrawals anytime.",sig:[["Mint authority","Revoked","g"],["Liquidity lock","6 months","g"],["Top 10 holders","24%","g"],["Fee stack","0.25% shown","g"]],lesson:"Boring signals are good signals. Plain fees, locked liquidity, no supply tricks."},
+{name:"Solana Official Airdrop",tick:"SOL-AIR",icon:"🎁",hue:45,legit:false,rarity:"epic",pitch:"Claim your free SOL, connect wallet and sign to verify eligibility.",sig:[["Mint authority","Unknown mint","r"],["Liquidity lock","No pool","r"],["Top 10 holders","100%","r"],["Fee stack","Asks blind sign","r"]],lesson:"Impersonation classic: official-sounding name, unknown mint, and a blind signature request. Real airdrops never ask you to sign blind."},
+{name:"Glyf Keys",tick:"GLYF",icon:"⌨️",hue:200,legit:true,rarity:"rare",pitch:"Send crypto from your keyboard, keys never leave your wallet, privacy policy public.",sig:[["Mint authority","Revoked","g"],["Liquidity lock","9 months","g"],["Top 10 holders","21%","g"],["Fee stack","0.2% shown","g"]],lesson:"Never holds keys is the right architecture, and the token signals back the story up."},
+{name:"YieldYeti 4000%",tick:"YETI",icon:"🦍",hue:320,legit:false,rarity:"rare",pitch:"4000% APY from our secret arbitrage bot, deposits locked 30 days.",sig:[["Mint authority","Multisig, unverified","a"],["Liquidity lock","30 days","a"],["Top 10 holders","57%","r"],["Fee stack","20% exit fee","r"]],lesson:"Ponzi math: 4000 percent APY needs new deposits to pay old ones. The exit fee is the tell."},
+{name:"Pixel Island",tick:"PIXEL",icon:"🏝️",hue:190,legit:true,rarity:"common",pitch:"Playable mining game, practice mode free, live mode risks disclosed upfront.",sig:[["Mint authority","Revoked","g"],["Liquidity lock","6 months","g"],["Top 10 holders","29%","a"],["Fee stack","1% shown","g"]],lesson:"One amber is fine when the rest is clean and risks are disclosed. Judgement beats paranoia."},
+{name:"SafeMoon Solana",tick:"SAFEM",icon:"🌙",hue:260,legit:false,rarity:"common",pitch:"The safest token on Solana, reflections for holders, marketing wallet doxxed-ish.",sig:[["Mint authority","Active","r"],["Liquidity lock","Burned, unverifiable","a"],["Top 10 holders","64%","r"],["Fee stack","10% tax, mutable","r"]],lesson:"Safe in the name, mutable tax in the code. A fee the dev can change is a fee that will change."},
+{name:"Envelope Mail",tick:"ENVL",icon:"✉️",hue:230,legit:true,rarity:"epic",pitch:"Encrypted balances and gift links, honest limits in the docs, no untraceable hype.",sig:[["Mint authority","Revoked","g"],["Liquidity lock","12 months","g"],["Top 10 holders","16%","g"],["Fee stack","0.15% flat","g"]],lesson:"Privacy tech explained with honest limits, plus textbook token hygiene. Buyable."},
+{name:"ElonSol AI",tick:"ESAI",icon:"🤖",hue:0,legit:false,rarity:"legendary",pitch:"Elon plus AI plus Solana, celebrity retweet screenshot, listing tomorrow.",sig:[["Mint authority","Active","r"],["Liquidity lock","2 weeks","a"],["Top 10 holders","73%","r"],["Fee stack","8% sell tax","r"]],lesson:"Celebrity name, AI buzzword, insider supply. Hype is not a signal, concentration is."},
+{name:"Seeker Tracker",tick:"TRACK",icon:"📊",hue:175,legit:true,rarity:"rare",pitch:"dApp store analytics with a public API, shipping weekly, revenue visible.",sig:[["Mint authority","Revoked","g"],["Liquidity lock","8 months","g"],["Top 10 holders","26%","a"],["Fee stack","0.3% shown","g"]],lesson:"Real users, public data, clean token. The amber holder share is worth watching, not fleeing."},
+{name:"BridgeBoost x50",tick:"BBOOST",icon:"🌉",hue:20,legit:false,rarity:"epic",pitch:"Leveraged bridge points, deposit SOL to unlock 50x rewards, hurry.",sig:[["Mint authority","Proxy upgradeable","r"],["Liquidity lock","None","r"],["Top 10 holders","69%","r"],["Fee stack","Fees in fine print","r"]],lesson:"Deposit to unlock rewards is the oldest trap in the book. Upgradeable proxy means rules can change after you deposit."}
+];
+const BOSSES=[
+{name:"FINAL BOSS: QuantumYield",tick:"QYLD",icon:"👹",hue:340,legit:false,rarity:"boss",pitch:"Institutional-grade AI yield, audited by a firm nobody can find, TVL screenshots only.",sig:[["Mint authority","Timelock, 1 hour","a"],["Liquidity lock","Vesting, cliff soon","a"],["Top 10 holders","48%","r"],["Fee stack","Performance fee, uncapped","r"]],lesson:"Boss rugs wear suits: almost-clean signals, one fatal concentration number, uncapped fees. Read every line."},
+{name:"FINAL BOSS: HonestChain",tick:"HNST",icon:"👑",hue:50,legit:true,rarity:"boss",pitch:"Slow, audited, boring, profitable. The crowd is asleep, the numbers are not.",sig:[["Mint authority","Revoked","g"],["Liquidity lock","24 months","g"],["Top 10 holders","12%","g"],["Fee stack","0.1% flat","g"]],lesson:"The hardest buy is the boring one. Perfect signals under boss pressure means trust the checklist, not the adrenaline."}
+];
+const BADGES=[
+{id:"mint",ic:"🔏",name:"Mint Checker",desc:"Verify mint authority before anything else."},
+{id:"lock",ic:"🔒",name:"Liquidity Guard",desc:"No lock, no trade. Simple rule, saved wallets."},
+{id:"whale",ic:"🐋",name:"Whale Watcher",desc:"Holder concentration tells the real story."},
+{id:"fee",ic:"🧾",name:"Fee Reader",desc:"Read the whole fee stack, not the headline."},
+{id:"imp",ic:"🎭",name:"Impersonation Spotter",desc:"Official-sounding names prove nothing."},
+{id:"boss",ic:"👑",name:"Boss Slayer",desc:"Cleared a boss round with a correct call."}
+];
+const RIVALS=[
+{name:"DiamondHands_Dan",tag:"buys everything",skill:.45},
+{name:"RugHunter_Rin",tag:"flag specialist",skill:.72},
+{name:"PaperTrader_Paz",tag:"slow and steady",skill:.6},
+{name:"FOMO_Fred",tag:"chases green candles",skill:.38},
+{name:"SignalSage",tag:"reads every contract",skill:.8}
+];
+
+/* ---------- State ---------- */
+let G=null;
+function newGame(){
+  const deck=shuffle(TOKENS).slice(0,8);
+  deck.splice(4,0,pick(BOSSES));
+  deck.push(pick(BOSSES));
+  return{round:0,deck,score:0,bal:1000,lives:3,streak:0,bestStreak:0,correct:0,packsEarned:0,
+    powers:{shield:1,scan:1,freeze:1},badges:new Set(JSON.parse(localStorage.getItem("rr-badges")||"[]")),
+    rivals:RIVALS.map(r=>({...r,score:Math.round(rand(0,300))})),
+    token:null,price:0,startPrice:0,hist:[],timeLeft:0,timeTotal:0,tick:null,timer:null,locked:false,shieldArmed:false};
+}
+const mult=()=>Math.min(1+G.streak,5);
+</script>
+<script>
+/* ---------- Background particles + bursts ---------- */
+const bg=$("bgfx"),bctx=bg.getContext("2d");let parts=[],bursts=[];
+function sizeBg(){bg.width=innerWidth;bg.height=innerHeight}
+addEventListener("resize",sizeBg);sizeBg();
+for(let i=0;i<70;i++)parts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:rand(.6,2.2),s:rand(.12,.5),hue:pick([160,190,260,320,45]),a:rand(.15,.6)});
+function burst(x,y,hue,n){for(let i=0;i<(n||46);i++){const a=Math.random()*Math.PI*2,v=rand(1.5,6);bursts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,r:rand(1.5,4),life:1,hue:hue+rand(-30,30)})}}
+function confetti(){for(let i=0;i<130;i++)bursts.push({x:rand(0,innerWidth),y:rand(-80,-10),vx:rand(-1.4,1.4),vy:rand(2,5),r:rand(2,5),life:1.6,hue:pick([160,190,260,320,45])})}
+(function loopFx(){
+  bctx.clearRect(0,0,bg.width,bg.height);
+  for(const p of parts){p.y-=p.s;if(p.y<-4){p.y=bg.height+4;p.x=Math.random()*bg.width}
+    bctx.beginPath();bctx.arc(p.x,p.y,p.r,0,7);bctx.fillStyle=`hsla(${p.hue},95%,70%,${p.a})`;bctx.fill()}
+  bursts=bursts.filter(b=>b.life>0);
+  for(const b of bursts){b.x+=b.vx;b.y+=b.vy;b.vy+=.07;b.life-=.014;
+    bctx.beginPath();bctx.arc(b.x,b.y,b.r,0,7);bctx.fillStyle=`hsla(${b.hue},95%,68%,${Math.max(b.life,0)})`;bctx.fill()}
+  requestAnimationFrame(loopFx);
+})();
+
+/* ---------- Chart ---------- */
+const chart=$("chart"),cctx=chart.getContext("2d");
+function drawChart(){
+  const w=chart.width,h=chart.height;cctx.clearRect(0,0,w,h);
+  cctx.strokeStyle="rgba(42,49,112,.5)";cctx.lineWidth=1;
+  for(let i=1;i<4;i++){cctx.beginPath();cctx.moveTo(0,h*i/4);cctx.lineTo(w,h*i/4);cctx.stroke()}
+  if(G.hist.length<2)return;
+  const min=Math.min(...G.hist),max=Math.max(...G.hist),pad=(max-min)*.25||1;
+  const X=i=>i/(Math.max(G.hist.length-1,40))*w;
+  const Y=v=>h-((v-(min-pad))/((max+pad)-(min-pad)))*h;
+  const up=G.price>=G.startPrice,col=up?"#3ef2b0":"#ff3860";
+  const grad=cctx.createLinearGradient(0,0,0,h);
+  grad.addColorStop(0,up?"rgba(62,242,176,.38)":"rgba(255,56,96,.38)");grad.addColorStop(1,"rgba(0,0,0,0)");
+  cctx.beginPath();G.hist.forEach((v,i)=>i?cctx.lineTo(X(i),Y(v)):cctx.moveTo(X(i),Y(v)));
+  cctx.lineTo(X(G.hist.length-1),h);cctx.lineTo(0,h);cctx.closePath();cctx.fillStyle=grad;cctx.fill();
+  cctx.beginPath();G.hist.forEach((v,i)=>i?cctx.lineTo(X(i),Y(v)):cctx.moveTo(X(i),Y(v)));
+  cctx.strokeStyle=col;cctx.lineWidth=3.4;cctx.shadowColor=col;cctx.shadowBlur=15;cctx.stroke();cctx.shadowBlur=0;
+  const lx=X(G.hist.length-1),ly=Y(G.price);
+  cctx.beginPath();cctx.arc(lx,ly,6,0,7);cctx.fillStyle="#fff";cctx.shadowColor=col;cctx.shadowBlur=18;cctx.fill();cctx.shadowBlur=0;
+}
+
+/* ---------- HUD / leaderboard / badges / log ---------- */
+function popScore(txt,color){
+  const s=document.createElement("span");s.className="pop";s.textContent=txt;s.style.color=color;
+  $("stat-score").appendChild(s);setTimeout(()=>s.remove(),1150);
+}
+function hud(){
+  $("h-round").textContent=Math.min(G.round+1,10)+"/10";
+  $("h-score").textContent=fmt(G.score);
+  $("h-combo").textContent="x"+mult()+(G.streak>=2?" 🔥"+G.streak:"");
+  $("h-bal").textContent=fmt(G.bal);
+  $("h-lives").textContent="❤️".repeat(Math.max(G.lives,0))+"🖤".repeat(Math.max(3-G.lives,0));
+  $("pw-shield").firstChild.textContent="🛡️ Shield x"+G.powers.shield+(G.shieldArmed?" (ARMED)":"");
+  $("pw-scan").firstChild.textContent="🔍 Scanner x"+G.powers.scan;
+  $("pw-freeze").firstChild.textContent="🧊 Freeze x"+G.powers.freeze;
+  $("pw-shield").disabled=G.powers.shield<=0||G.locked||G.shieldArmed;
+  $("pw-scan").disabled=G.powers.scan<=0||G.locked;
+  $("pw-freeze").disabled=G.powers.freeze<=0||G.locked;
+  renderLb($("lb"));renderBadges();
+}
+function renderLb(el){
+  const rows=[...G.rivals.map(r=>({name:r.name,tag:r.tag,score:r.score,me:false})),
+    {name:"YOU · Sarahhh",tag:"safety-first",score:G.score,me:true}].sort((a,b)=>b.score-a.score);
+  el.innerHTML=rows.map((r,i)=>`<div class="lbrow${r.me?" me":""}"><span class="rk">${["🥇","🥈","🥉"][i]||(i+1)}</span><span class="nm">${r.name}<div class="tag">${r.tag}</div></span><span class="sc">${fmt(r.score)}</span></div>`).join("");
+}
+function renderBadges(){
+  $("badges").innerHTML=BADGES.map(b=>`<div class="badge${G.badges.has(b.id)?" got":""}" title="${b.desc}"><div class="ic">${b.ic}</div><small>${b.name}</small></div>`).join("");
+}
+function log(html){
+  const d=document.createElement("div");d.className="logrow";d.innerHTML=html;
+  const box=$("log");box.prepend(d);while(box.children.length>14)box.lastChild.remove();
+}
+
+/* ---------- Round flow ---------- */
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on"));$(id).classList.add("on");scrollTo({top:0,behavior:"smooth"})}
+function startGame(){G=newGame();$("log").innerHTML="";show("scr-game");nextRound()}
+function nextRound(){
+  if(G.round>=10||G.lives<=0)return finish();
+  G.token=G.deck[G.round];G.locked=false;G.shieldArmed=false;
+  const boss=G.token.rarity==="boss";
+  G.timeTotal=boss?10:Math.max(12-G.round*.6,7);G.timeLeft=G.timeTotal;
+  G.price=G.startPrice=rand(.4,90);G.hist=[G.price];
+  const t=G.token;
+  $("arena").className="arena"+(boss?" boss":"");
+  $("t-avatar").textContent=t.icon;
+  $("t-avatar").style.background=`linear-gradient(135deg,hsl(${t.hue},90%,65%),hsl(${(t.hue+70)%360},90%,55%))`;
+  $("t-name").textContent=t.name;
+  const rar=$("t-rarity");rar.textContent=boss?"☠️ BOSS ROUND · 2X POINTS":t.rarity.toUpperCase();rar.className="rarity r-"+t.rarity;
+  $("t-ticker").textContent="$"+t.tick;$("t-ticker").style.color=`hsl(${t.hue},95%,72%)`;
+  $("t-pitch").textContent=t.pitch;
+  $("signals").innerHTML=t.sig.map((s,i)=>`<div class="sig" id="sig-${i}"><div><small>${s[0]}</small><b>${s[1]}</b></div><span class="dot ${s[2]}"></span></div>`).join("");
+  $("verdict").className="verdict";
+  ["btn-buy","btn-skip","btn-flag"].forEach(id=>$(id).disabled=false);
+  hud();tickPrice();drawChart();
+  clearInterval(G.tick);clearInterval(G.timer);
+  G.tick=setInterval(tickPrice,130);
+  let lastTs=Date.now();
+  G.timer=setInterval(()=>{
+    const now=Date.now();G.timeLeft=Math.max(G.timeLeft-(now-lastTs)/1000,0);lastTs=now;ring();
+    if(G.timeLeft<=0){clearInterval(G.timer);decide("skip",true)}
+  },90);
+  ring();
+}
+function ring(){
+  const frac=G.timeTotal?G.timeLeft/G.timeTotal:0;
+  const arc=$("ring-arc");arc.style.strokeDashoffset=String(201*(1-frac));
+  arc.style.stroke=frac>.45?"#3ef2b0":frac>.22?"#ffc857":"#ff3860";
+  $("ring-t").textContent=Math.ceil(G.timeLeft);
+  $("ring").classList.toggle("danger",G.timeLeft<=3&&!G.locked);
+}
+function tickPrice(){
+  const drift=G.token.legit?rand(-.012,.02):rand(-.02,.026);
+  G.price=Math.max(G.price*(1+drift),.01);G.hist.push(G.price);
+  if(G.hist.length>90)G.hist.shift();
+  const d=(G.price/G.startPrice-1)*100;
+  $("t-price").textContent="$"+G.price.toFixed(G.price<1?4:2);
+  const del=$("t-delta");del.textContent=(d>=0?"+":"")+d.toFixed(1)+"%";
+  del.className="delta "+(d>=0?"up":"down");
+  drawChart();
+}
+</script>
+<script>
+/* ---------- Decisions ---------- */
+function decide(action,timeout){
+  if(!G||G.locked)return;G.locked=true;
+  clearInterval(G.tick);clearInterval(G.timer);
+  ["btn-buy","btn-skip","btn-flag"].forEach(id=>$(id).disabled=true);
+  const t=G.token,boss=t.rarity==="boss",m=mult()*(boss?2:1);
+  const speedBonus=Math.round(G.timeLeft*6);
+  let pts=0,balDelta=0,cls="mid",title="",good=false,perfect=false;
+  if(action==="buy"&&t.legit){good=true;perfect=true;pts=(220+speedBonus)*m;balDelta=Math.round(G.bal*.09);title="🚀 Clean launch, clean profit";}
+  else if(action==="buy"&&!t.legit){
+    if(G.shieldArmed){cls="mid";pts=40*m;title="🛡️ Shield saved your wallet";G.shieldArmed=false;good=true}
+    else{cls="bad";pts=-120;balDelta=-Math.round(G.bal*.32);G.lives--;title="💀 RUGGED. Liquidity vanished";}
+  }
+  else if(action==="flag"&&!t.legit){good=true;perfect=true;pts=(300+speedBonus)*m;balDelta=60;title="🚨 Rug flagged, bounty collected";}
+  else if(action==="flag"&&t.legit){cls="bad";pts=-80;title="😬 False alarm, that one was legit";}
+  else if(action==="skip"&&!t.legit){good=true;pts=90*m;title=timeout?"⏰ Time out, but you dodged a rug":"🧠 Smart skip, trap avoided"}
+  else{cls="mid";pts=25;title=timeout?"⏰ Time out, opportunity missed":"👀 Skipped a legit launch"}
+  if(good){G.streak++;G.correct++;G.bestStreak=Math.max(G.bestStreak,G.streak);
+    if(boss)awardBadge("boss",false);
+    const sigBadge={g:null};const reds=t.sig.filter(s=>s[2]==="r").length;
+    if(action==="flag"&&reds>=3)awardBadge(pick(["mint","lock","whale","fee"]),false);
+  }else G.streak=0;
+  G.score=Math.max(G.score+pts,0);G.bal=Math.max(G.bal+balDelta,10);
+  for(const r of G.rivals)r.score+=Math.round(rand(0,340)*r.skill*(boss?1.6:1));
+  const arena=$("arena");
+  arena.classList.add(good?"flash-good":"flash-bad");
+  if(cls==="bad"){arena.classList.add("shake");burst(innerWidth/2,320,345,60)}
+  if(perfect){const r=arena.getBoundingClientRect();burst(r.left+r.width/2,r.top+140,t.hue,80);if(G.streak>=3)confetti()}
+  popScore((pts>=0?"+":"")+fmt(pts),good?"#3ef2b0":"#ff3860");
+  log(`<b class="${good?"g":cls==="bad"?"r":"a"}">R${G.round+1} ${action.toUpperCase()}</b> $${t.tick} · ${pts>=0?"+":""}${fmt(pts)} pts${balDelta?` · ${balDelta>0?"+":""}${fmt(balDelta)} USDC`:""}${boss?" · BOSS":""}`);
+  const v=$("verdict");v.className="verdict on "+(good?"good":cls);
+  $("v-title").textContent=title;
+  $("v-body").innerHTML=`<b>${t.legit?"Verdict: legit project.":"Verdict: rug trap."}</b> ${t.lesson}<br><b>${pts>=0?"+":""}${fmt(pts)} points</b> at combo x${m}${balDelta?`, paper balance ${balDelta>0?"+":""}${fmt(balDelta)} USDC`:""}. Streak: ${G.streak}.`;
+  $("btn-next").textContent=G.round>=9||G.lives<=0?"SEE FINAL RESULTS":"NEXT ROUND →";
+  hud();ring();
+}
+function awardBadge(id,announce){
+  if(G.badges.has(id))return false;
+  G.badges.add(id);localStorage.setItem("rr-badges",JSON.stringify([...G.badges]));
+  renderBadges();return true;
+}
+
+/* ---------- Badge packs ---------- */
+let packPending=false;
+function maybePack(){
+  const earned=Math.floor(G.correct/3);
+  if(earned>G.packsEarned){G.packsEarned=earned;openPack();return true}
+  return false;
+}
+function openPack(){
+  packPending=true;
+  $("pack").style.display="grid";$("pack").classList.remove("ripping");
+  $("reveal").classList.remove("on");$("pack-modal").classList.add("on");
+}
+$("pack").addEventListener("click",()=>{
+  const pack=$("pack");if(pack.classList.contains("ripping"))return;
+  pack.classList.add("ripping");
+  setTimeout(()=>{
+    pack.style.display="none";
+    const missing=BADGES.filter(b=>!G.badges.has(b.id));
+    let ic,title,body;
+    if(missing.length&&Math.random()<.75){
+      const b=pick(missing);awardBadge(b.id,true);
+      ic=b.ic;title="New badge: "+b.name;body=b.desc+" Collectible unlocked in your badge case.";
+    }else{
+      const pw=pick(["shield","scan","freeze"]);G.powers[pw]++;
+      ic={shield:"🛡️",scan:"🔍",freeze:"🧊"}[pw];
+      title="Power-up: "+pw[0].toUpperCase()+pw.slice(1);
+      body="Added to your arena loadout. Use it when the signals get spicy.";
+    }
+    $("reveal-ic").textContent=ic;$("reveal-title").textContent=title;$("reveal-body").textContent=body;
+    $("reveal").classList.add("on");confetti();hud();
+  },680);
+});
+$("btn-pack-done").addEventListener("click",()=>{
+  $("pack-modal").classList.remove("on");packPending=false;advance();
+});
+function advance(){G.round++;nextRound()}
+
+/* ---------- Finish ---------- */
+function finish(){
+  clearInterval(G.tick);clearInterval(G.timer);
+  const rows=[...G.rivals.map(r=>r.score),G.score].sort((a,b)=>b-a);
+  const rank=rows.indexOf(G.score)+1;
+  const title=G.lives<=0?"💀 Rugged out of the arena":rank===1?"👑 ARENA CHAMPION":rank<=3?"🏆 Podium finish":"📡 Radar calibrated";
+  $("f-score").textContent=fmt(G.score);
+  $("f-rank").textContent=title+" · Rank #"+rank+" of 6";
+  $("f-summary").textContent=`${G.correct} correct calls, best streak ${G.bestStreak}, paper balance ${fmt(G.bal)} USDC, ${G.badges.size} of ${BADGES.length} safety badges collected. Every rug you flagged here is a wallet you keep out there.`;
+  renderLb($("lb-final"));
+  const best=Number(localStorage.getItem("rr-best")||0);
+  if(G.score>best)localStorage.setItem("rr-best",String(G.score));
+  show("scr-final");if(rank===1)confetti();
+}
+
+/* ---------- Power-ups ---------- */
+function usePower(kind){
+  if(!G||G.locked)return;
+  if(kind==="shield"&&G.powers.shield>0&&!G.shieldArmed){G.powers.shield--;G.shieldArmed=true;log("🛡️ <b class='a'>Shield armed</b> for this round")}
+  else if(kind==="scan"&&G.powers.scan>0){
+    G.powers.scan--;
+    const order={r:0,a:1,g:2};let worst=0;
+    G.token.sig.forEach((s,i)=>{if(order[s[2]]<order[G.token.sig[worst][2]])worst=i});
+    document.querySelectorAll(".sig").forEach(e=>e.classList.remove("scanned"));
+    $("sig-"+worst).classList.add("scanned");
+    log(`🔍 <b class='a'>Scanner:</b> weakest signal is ${G.token.sig[worst][0]} (${G.token.sig[worst][1]})`);
+  }
+  else if(kind==="freeze"&&G.powers.freeze>0){G.powers.freeze++;G.timeLeft+=4;G.timeTotal+=4;log("🧊 <b class='a'>Freeze:</b> +4 seconds");ring()}
+  else return;
+  hud();
+}
+
+/* ---------- Events ---------- */
+$("btn-start").addEventListener("click",startGame);
+$("btn-again").addEventListener("click",startGame);
+$("btn-buy").addEventListener("click",()=>decide("buy"));
+$("btn-skip").addEventListener("click",()=>decide("skip"));
+$("btn-flag").addEventListener("click",()=>decide("flag"));
+$("pw-shield").addEventListener("click",()=>usePower("shield"));
+$("pw-scan").addEventListener("click",()=>usePower("scan"));
+$("pw-freeze").addEventListener("click",()=>usePower("freeze"));
+$("btn-next").addEventListener("click",()=>{if(!maybePack())advance()});
+$("btn-share").addEventListener("click",async()=>{
+  const txt=`I scored ${fmt(G.score)} in Rug Radar Arena, flagged rugs, ripped badge packs and kept my paper wallet alive. Play the market, keep your wallet: sarahhhbuilds.github.io/rug-radar-arena #Solana #BuildInPublic`;
+  try{await navigator.clipboard.writeText(txt);$("btn-share").textContent="COPIED ✓"}
+  catch(e){$("btn-share").textContent=txt}
+});
+addEventListener("keydown",e=>{
+  if(packPending)return;
+  const k=e.key.toLowerCase();
+  if(!$("scr-game").classList.contains("on"))return;
+  if(k==="b")decide("buy");else if(k==="s")decide("skip");else if(k==="f")decide("flag");
+  else if(k==="1")usePower("shield");else if(k==="2")usePower("scan");else if(k==="3")usePower("freeze");
+  else if(k==="enter"&&G&&G.locked)$("btn-next").click();
+});
+const best0=localStorage.getItem("rr-best");
+if(best0)$("best-line").innerHTML=`Your best score: <b style="color:var(--amber)">${fmt(Number(best0))}</b> · Badges collected: <b style="color:var(--amber)">${JSON.parse(localStorage.getItem("rr-badges")||"[]").length}/${BADGES.length}</b>`;
+</script>
+<script>
+/* ---------- MagicBlock devnet proof panel (read-only, devnet) ---------- */
+const MB={
+  vrfProgram:"Vrf1RNUjXmQGjmQrQLvJHs9SNkvDJEsRVFPkfSQUwGz",
+  vrfQueue:"Cuj97ggrhhidhbu39TijNVqE74xvKJ69gDervRUXAxGh",
+  delegation:"DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh",
+  sessionKeys:"KeyspM2ssCJbqUhQ4k7sveSiY4WjnYsrXkC8oDbwde5",
+  erAsia:"https://devnet-as.magicblock.app",
+  erEu:"https://devnet-eu.magicblock.app",
+  erUs:"https://devnet-us.magicblock.app",
+  base:"https://rpc.magicblock.app/devnet"
+};
+async function rpc(url,method,params){
+  const t0=performance.now();
+  const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({jsonrpc:"2.0",id:1,method,params:params||[]})});
+  const j=await r.json();
+  return{ms:Math.round(performance.now()-t0),result:j.result,error:j.error};
+}
+const explorer=a=>`https://explorer.solana.com/address/${a}?cluster=devnet`;
+$("btn-proof").addEventListener("click",async()=>{
+  const out=$("proofout");out.innerHTML="Checking MagicBlock devnet endpoints...";
+  const lines=[];
+  try{
+    const base=await rpc(MB.base,"getSlot");
+    lines.push(`✅ Solana devnet via MagicBlock RPC: slot <b>${fmt(base.result)}</b> in ${base.ms} ms`);
+  }catch(e){lines.push("⚠️ Base devnet RPC unreachable from this browser")}
+  for(const[name,url]of[["ER Asia",MB.erAsia],["ER EU",MB.erEu],["ER US",MB.erUs]]){
+    try{
+      const r=await rpc(url,"getSlot");
+      lines.push(r.result!==undefined?`⚡ ${name} Ephemeral Rollup: slot <b>${fmt(r.result)}</b>, round trip <b>${r.ms} ms</b>`:`⚠️ ${name}: ${JSON.stringify(r.error||"no result")}`);
+    }catch(e){lines.push(`⚠️ ${name} endpoint unreachable (CORS or downtime), game continues in paper mode`)}
+  }
+  try{
+    const vrf=await rpc(MB.base,"getAccountInfo",[MB.vrfProgram,{encoding:"base64"}]);
+    const q=await rpc(MB.base,"getAccountInfo",[MB.vrfQueue,{encoding:"base64"}]);
+    lines.push(vrf.result&&vrf.result.value?`🎲 VRF program live on devnet: <a href="${explorer(MB.vrfProgram)}" target="_blank" rel="noopener"><code>${MB.vrfProgram}</code></a>`:"⚠️ VRF program account not found on devnet");
+    lines.push(q.result&&q.result.value?`🎲 VRF oracle queue live: <a href="${explorer(MB.vrfQueue)}" target="_blank" rel="noopener"><code>${MB.vrfQueue}</code></a>`:"⚠️ VRF queue account not found on devnet");
+    lines.push(`🔗 Delegation program: <a href="${explorer(MB.delegation)}" target="_blank" rel="noopener"><code>${MB.delegation}</code></a> · Session keys: <a href="${explorer(MB.sessionKeys)}" target="_blank" rel="noopener"><code>${MB.sessionKeys}</code></a>`);
+    lines.push("Production flow: delegate arena state to an Ephemeral Rollup for zero-fee rounds, draw token order and pack drops with VRF, hide versus calls in a Private ER, then commit badges and results back to Solana. Anchor program source ships in this repo under <code>program/</code>.");
+  }catch(e){lines.push("⚠️ Could not verify VRF accounts, check explorer links in the README")}
+  out.innerHTML=lines.join("<br>");
+});
+$("btn-wallet").addEventListener("click",async()=>{
+  const out=$("proofout");
+  const provider=window.solana||window.phantom?.solana;
+  if(!provider){out.innerHTML="No Solana wallet detected in this browser. Install Phantom or Solflare, switch to devnet, and try again. The game itself needs no wallet.";return}
+  try{
+    const resp=await provider.connect();
+    const addr=resp.publicKey.toString();
+    const bal=await rpc(MB.base,"getBalance",[addr]);
+    const sol=bal.result?bal.result.value/1e9:0;
+    out.innerHTML=`✅ Wallet connected: <a href="${explorer(addr)}" target="_blank" rel="noopener"><code>${addr}</code></a><br>Devnet balance: <b>${sol.toFixed(4)} SOL</b>${sol<0.05?" · Low balance: get free devnet SOL from a faucet before any onchain round.":""}<br>Read-only check. Nothing was signed or spent.`;
+  }catch(e){out.innerHTML="Wallet connection was declined. Paper mode keeps working without it."}
+});
 </script>
 </body>
 </html>

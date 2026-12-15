@@ -6,40 +6,40 @@ Rug Radar Arena: Play the Market, Keep Your Wallet
 
 ## One-line description
 
-A real-time safety-first trading game where players buy, skip, or flag eight ticking tokens with paper USDC, collect safety badges, and learn the checks that protect real wallets.
+A real-time safety-first trading arena: ten rounds of ticking tokens, combo multipliers, badge packs to rip, boss rounds, and a rival leaderboard, teaching the checks that protect real wallets.
 
 ## Description for the submission form
 
-Rug Radar Arena turns wallet safety into Entertainment Finance. Players start with 1,000 paper USDC. Eight tokens trend one by one with live ticking charts. Each token shows four signals: mint authority, liquidity lock, holder concentration, and the fee stack. In 12 seconds per round, the player buys, skips, or flags the token as a rug. Buying a legit token grows the paper balance, flagging a real rug pays a bounty, and buying a trap hurts. Good calls collect six safety badges, and every round ends with a one-line lesson: verify the mint address, check liquidity locks, watch holder concentration, read the sell tax, never sign blind, and run from guaranteed returns.
+Rug Radar Arena turns wallet safety into Entertainment Finance. Players start with 1,000 paper USDC and three lives. Ten tokens trend one by one with live ticking charts and four safety signals: mint authority, liquidity lock, holder concentration, and the fee stack. A countdown ring burns down while the player buys, skips, or flags the token as a rug. Correct calls stack a combo multiplier up to x5 with speed bonuses. Buying a trap costs paper balance and a life. Every three correct calls earns a badge pack to rip open for collectible safety badges and power-ups: Shield, Scanner, and Freeze. Rounds 5 and 10 are boss rounds with trickier signals and double points. A live rival leaderboard moves every round, and the final screen ranks the player with a shareable score. Every round ends with one real lesson: verify the mint address, check liquidity locks, watch holder concentration, read the sell tax, never sign blind, and run from guaranteed returns.
 
-The MVP runs in any browser with zero setup: no wallet, no deposits, no real money. That is the point. New Solana users can feel the speed and pressure of the market and build real safety instincts before real funds are at risk.
+The demo runs in any browser with zero setup: no wallet, no deposits, no real money. That is the point. New Solana users can feel the speed and pressure of the market and build real safety instincts before real funds are at risk.
 
-Production path with MagicBlock: Ephemeral Rollups for zero-fee real-time round state and player actions, VRF for provably fair token draws and badge drops, Private Ephemeral Rollups for hidden hands in versus mode, and badge collectibles settled to Solana so players own their achievements. Next steps are versus mode with a shared VRF seed, a daily arena with a global leaderboard, and a real signal mode that reads live mint, liquidity, and holder data with paper balance.
+MagicBlock path, stated honestly: the live demo includes a devnet proof panel that checks Solana devnet through the MagicBlock RPC, measures Ephemeral Rollup endpoint latency across Asia, EU, and US, and verifies the VRF program and oracle queue on devnet with explorer links, plus optional read-only wallet connect. Because VRF callbacks and rollup delegation require a deployed program that owns game state, the repo also ships that program under program/: a minimal Anchor program with initialize, delegate, VRF request and callback, record call, and commit-and-undelegate. Production rounds run inside an Ephemeral Rollup for zero-fee real-time play, VRF draws the deck and pack drops fairly, Private Ephemeral Rollups hide versus calls, session keys remove wallet popups, and badges settle to Solana as collectibles players own.
 
 Built by Sarahhh Builds, building in public from zero on Solana.
 
-## Links to fill in before submitting
+## Links
 
-- Demo: host index.html (GitHub Pages or any static host) and paste the public URL here.
-- Repository: push this folder to GitHub under SarahhhBuilds and paste the repo URL here.
+- Demo: https://sarahhhbuilds.github.io/rug-radar-arena
+- Repository: https://github.com/SarahhhBuilds/rug-radar-arena
 - Video: record the 60 second demo script below and paste the video URL here.
 - X: https://x.com/SarahhhBuilds
 - Proof of work: https://github.com/SarahhhBuilds/sarahhh-builds-proof-of-work
 
 ## 60 second demo script
 
-- 0 to 8 seconds: "This is Rug Radar Arena. Play the market, keep your wallet. You get 1,000 paper USDC and eight tokens. No real money, no wallet needed."
-- 8 to 20 seconds: Start the arena. Show a clean token. "Read the signals: mint revoked, liquidity locked, holders spread out. Buy." Show balance and score rise.
-- 20 to 35 seconds: Show a trap token. "Active mint, unlocked pool, 71 percent held by ten wallets, 12 percent sell tax. That is a rug. Flag it." Show the bounty and the lesson.
-- 35 to 48 seconds: Show badges and the round log. "Good calls collect safety badges. Every round teaches one real check, including impersonation mints and blind signatures."
-- 48 to 60 seconds: Finish screen. "The MVP runs in the browser today. With MagicBlock, rounds move to Ephemeral Rollups for zero-fee real-time play, VRF draws the deck fairly, and badges settle onchain as collectibles you own. Rug Radar Arena: entertainment finance that makes wallets safer."
+- 0 to 8 seconds: Hero screen. "Rug Radar Arena. Play the market, keep your wallet. Ten rounds, paper money, real rug signals." Click Enter the Arena.
+- 8 to 22 seconds: Clean token drops, chart ticking. "Read the signals: mint revoked, liquidity locked, holders spread, fees honest. Buy." Combo and score pop, confetti on streak.
+- 22 to 36 seconds: Trap token. "Active mint, unlocked pool, 81 percent insider supply, hidden sell tax. Flag the rug." Bounty lands, lesson card shows.
+- 36 to 48 seconds: Badge pack modal. "Three correct calls earn a pack." Rip it open, reveal the badge, show the leaderboard moving and a boss round warning.
+- 48 to 60 seconds: Proof panel plus final rank. "The demo checks MagicBlock devnet live: rollup latency, VRF program, oracle queue. The Anchor program in the repo takes rounds fully onchain. Entertainment finance that makes wallets safer."
 
 ## Submission checklist for James
 
 1. Register for Solana Blitz v11 on Luma: https://luma.com/9psgd8hp
-2. Push this folder to a public GitHub repo under SarahhhBuilds.
-3. Host index.html publicly, for example with GitHub Pages, and test the link in a private window.
-4. Record the demo video with the script above, upload it, and keep it under the form limit if one is shown.
+2. Confirm the upgraded index.html, README, SUBMISSION, and program folder are pushed to the public repo.
+3. Open the demo link in a private window and play one full run.
+4. Record the demo video with the script above and upload it.
 5. Open https://build.magicblock.app/?stage=blitz#submit before 2026-12-22 17:00 Vietnam time. Note: on 2026-12-15 the submit section showed "No open events to submit to right now" before kickoff, so recheck after registering and log in if the form asks.
 6. Paste title, description, demo link, repo link, and video link from this file.
 7. Add the Solana payout wallet when asked: GKrY7PF9s6r1vm6CEMfu3chYFaNhwyTmjgQD8yJ9xZgA

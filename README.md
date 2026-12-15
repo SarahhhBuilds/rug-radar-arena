@@ -2,19 +2,34 @@
 
 Play the market. Keep your wallet.
 
-Rug Radar Arena is a real-time, safety-first trading game built for Solana Blitz v11, theme Play the Market: Entertainment Finance. Players get 1,000 paper USDC and eight trending tokens. Each token ticks live on a chart and shows four safety signals: mint authority, liquidity lock, holder concentration, and the fee stack. In 12 seconds per round the player must buy, skip, or flag the token as a rug. Correct calls earn points, flagging real rugs pays a bounty, and good play collects safety badges. No real money, no wallet, and no deposits are needed to play.
+Rug Radar Arena is a real-time, safety-first trading game built for Solana Blitz v11, theme Play the Market: Entertainment Finance. Ten rounds, live ticking tokens, four safety signals per token, and seconds to decide: buy the legit launch, skip the noise, or flag the rug and collect the bounty. Chain combos for score multipliers, rip badge packs for collectibles and power-ups, survive two boss rounds, and climb the arena leaderboard against five rival traders. Paper money only, real lessons, zero setup.
+
+Play it: https://sarahhhbuilds.github.io/rug-radar-arena
+
+## The loop in ten seconds
+
+1. A token drops with a live chart and four signals: mint authority, liquidity lock, holder concentration, fee stack.
+2. The countdown ring burns down. Buy, skip, or flag before it hits zero.
+3. Correct calls stack a combo multiplier up to x5 and pay speed bonuses. Wrong buys cost paper balance and a life.
+4. Every three correct calls earns a badge pack. Rip it open for a collectible safety badge or a power-up.
+5. Rounds 5 and 10 are boss rounds: trickier signals, double points, red alert arena.
+6. Final screen ranks you against the rival leaderboard with a shareable score.
+
+Power-ups: Shield blocks one rug loss, Scanner highlights the weakest signal, Freeze adds four seconds. Keys: B buy, S skip, F flag, 1, 2, 3 power-ups, Enter for next round.
 
 ## Why it fits Entertainment Finance
 
-- Trade: buy, skip, or flag live ticking tokens against the clock.
-- Collect: six safety badges earned by skill, designed as collectibles.
-- Compete: score, streaks, paper balance, and a shareable final result. Versus mode with the same token seed is the natural next step.
-- Own: badges and results are designed to become onchain collectibles in the production version.
+- Trade: buy, skip, or flag live ticking tokens against the clock, with combo multipliers and speed bonuses.
+- Collect: six safety badges with rarity energy, earned by skill and ripped from packs, designed as onchain collectibles.
+- Compete: live rival leaderboard that moves every round, boss rounds, streaks, and a shareable final rank.
+- Own: badges, score, and season results are designed to settle to Solana so players own their achievements.
 - Learn: every round teaches one real wallet-safety check, including mint address identity, liquidity locks, holder concentration, sell taxes, impersonation tokens, blind signatures, and Ponzi math.
+
+The v10 winners showed the bar: an instantly legible market loop, pack-ripping collectibles, and MagicBlock primitives that feel necessary. Rug Radar Arena combines all three: trade against the clock, rip packs, and verify the stack live.
 
 ## Run the demo
 
-Open `index.html` in any browser. No build step, no dependencies, no network calls.
+Open `index.html` in any browser. No build step, no dependencies. The game itself makes no network calls. The optional MagicBlock proof panel talks to devnet RPC endpoints, read-only.
 
 Optional local server:
 
@@ -24,48 +39,46 @@ python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
-Keyboard: B to buy, S to skip, F to flag.
+## MagicBlock integration, honestly
 
-## What is in this MVP
+What runs today in the live demo:
 
-- Eight hand-written token scenarios, four legit and four traps, shuffled every run.
-- Live ticking prices with a canvas chart and per-round percentage move.
-- Four readable safety signals per token with green, amber, and red states.
-- 12 second decision timer per round, timeout counts as a skip.
-- Paper balance, score, streak, round log with a lesson after every call.
-- Six collectible safety badges.
-- Responsive layout, works on mobile and desktop.
+- Paper-mode arena, fully playable in seconds, no wallet needed.
+- A MagicBlock devnet proof panel: one click checks Solana devnet through the MagicBlock RPC, measures round-trip latency to the Asia, EU, and US Ephemeral Rollup endpoints, and verifies the VRF program and oracle queue accounts live on devnet, with explorer links.
+- Optional wallet connect that reads your devnet balance. Read-only, nothing signed or spent.
 
-All token names, prices, and signals are fictional teaching scenarios. Nothing here is financial advice or a real asset.
+What needs deployment, and why:
 
-## Production architecture with MagicBlock
-
-The MVP is deliberately a static browser game so judges can play it in seconds. Each mechanic maps to the MagicBlock stack for the onchain version:
+VRF is a request-and-callback system, and Ephemeral Rollup delegation needs a program that owns game state. There is no official browser-only VRF SDK, so a static page cannot honestly claim onchain rounds without a deployed program. That program ships in this repo under `program/`: a minimal Anchor program with `initialize_player`, `delegate`, `request_draw` (VRF), `consume_draw` (VRF callback), `record_call`, and `commit_and_undelegate`. Deploy it to devnet, set the program ID, and the frontend proof panel becomes the live round engine.
 
 | Game mechanic | MagicBlock primitive | Why |
 |---|---|---|
-| Round state, timer, live price ticks, player actions | Ephemeral Rollups | Real-time, zero-fee transactions for every buy, skip, and flag, with state committed back to Solana at round end |
-| Token draw order and badge drops | VRF | Provably fair randomness that players can verify, so nobody can claim the deck was rigged |
-| Versus mode hidden hands and private positions | Private Ephemeral Rollups | Players compete without revealing their calls until the reveal phase |
-| Badge collectibles and season results | Solana accounts settled from the rollup | Badges become assets players actually own and can display anywhere |
-| Scheduled round starts and season resets | Automation | Trustless cranks for round transitions without a central server |
+| Round state, timer, actions, scoring | Ephemeral Rollups | Zero-fee, real-time transactions per call, committed back to Solana at round end |
+| Token draw order and pack drops | VRF | Provably fair randomness players can verify, no rigged decks |
+| Versus mode hidden calls | Private Ephemeral Rollups | Compete without revealing positions until the reveal phase |
+| Session play without wallet popups | Session keys | One approval, then fast rounds inside the rollup |
+| Badges and season results | Solana accounts settled from the rollup | Collectibles players actually own |
+| Round starts and season resets | Automation | Trustless cranks, no central server |
 
-Planned onchain flow:
+Key devnet addresses used by the proof panel:
 
-1. Player joins a season and delegates a player account to an Ephemeral Rollup.
-2. VRF draws the eight token scenarios and their order.
-3. Each round runs inside the rollup: price ticks, actions, and scoring are zero-fee transactions.
-4. At season end, final balance, score, and earned badges commit to Solana base layer.
-5. Badges mint as collectibles tied to the player wallet.
+- VRF program: `Vrf1RNUjXmQGjmQrQLvJHs9SNkvDJEsRVFPkfSQUwGz`
+- VRF oracle queue: `Cuj97ggrhhidhbu39TijNVqE74xvKJ69gDervRUXAxGh`
+- Delegation program: `DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh`
+- Session keys program: `KeyspM2ssCJbqUhQ4k7sveSiY4WjnYsrXkC8oDbwde5`
+- ER endpoints: `devnet-as.magicblock.app`, `devnet-eu.magicblock.app`, `devnet-us.magicblock.app`
 
 ## Roadmap
 
+- Deploy `program/` to devnet, wire wallet rounds through the Ephemeral Rollup, show delegation status and VRF signatures in the UI.
 - Versus mode: same VRF seed for both players, hidden calls via Private Ephemeral Rollups, reveal and settle onchain.
 - Daily arena: one shared seed per day, global leaderboard, streak seasons.
-- Real signal mode: pull live mint, liquidity, and holder data for real tokens and let players practice reading them with paper balance.
+- Real signal mode: pull live mint, liquidity, and holder data for real tokens and practice reading them with paper balance.
 - Creator packs: communities publish their own token scenario packs and badge sets.
 - Vietnamese and English content packs for onboarding new Solana users safely.
 
 ## Team
 
 Sarahhh Builds (@SarahhhBuilds), building in public from zero on Solana: research, content, design, data, and small automation tools. Proof of work: https://github.com/SarahhhBuilds/sarahhh-builds-proof-of-work
+
+All token names, prices, signals, and rivals are fictional teaching scenarios. Nothing here is financial advice or a real asset.
