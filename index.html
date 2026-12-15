@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rug Radar Arena: Play the Market, Keep Your Wallet</title>
+<style>
+:root{--bg:#070b1d;--panel:#101735;--panel2:#151e47;--ink:#eef2ff;--muted:#9aa7d9;--mint:#3ef2b0;--violet:#8b7cff;--red:#ff5d73;--amber:#ffc857;--line:#26306b}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(1000px 600px at 80% -10%,#2a2370 0,transparent 60%),radial-gradient(800px 500px at 0% 110%,#063b33 0,transparent 55%),var(--bg);color:var(--ink)}
+.wrap{max-width:1120px;margin:0 auto;padding:24px 18px 48px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px}.mark{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--mint),var(--violet));display:grid;place-items:center;font-weight:900;color:#071022;font-size:24px}
+h1{font-size:28px;margin:0;letter-spacing:-.02em}.sub{color:var(--muted);margin-top:2px;font-size:14px}
+.pill{border:1px solid var(--line);background:rgba(16,23,53,.8);padding:8px 12px;border-radius:999px;font-size:13px;color:var(--muted)}.pill b{color:var(--mint)}
+.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:18px;margin-top:20px}@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{background:rgba(7,11,29,.55);border:1px solid var(--line);border-radius:14px;padding:12px}.stat small{color:var(--muted);display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em}.stat strong{font-size:20px}
+.bar{height:10px;background:#0a1030;border-radius:99px;overflow:hidden;margin:14px 0 4px;border:1px solid var(--line)}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--violet));width:100%;transition:width .25s linear}
+.token{margin-top:16px;border:1px solid var(--line);border-radius:18px;padding:18px;background:rgba(7,11,29,.5)}
+.thead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.tname{font-size:26px;font-weight:800}.ticker{color:var(--mint);font-weight:700}.pitch{color:var(--muted);margin-top:4px;max-width:560px}
+.price{text-align:right}.price strong{font-size:26px}.delta{font-weight:700}.up{color:var(--mint)}.down{color:var(--red)}
+canvas{width:100%;height:110px;display:block;margin-top:10px;background:#0a1030;border:1px solid var(--line);border-radius:12px}
+.signals{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}@media(max-width:560px){.signals{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+.sig{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:rgba(16,23,53,.7);font-size:14px}.sig small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:2px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}.g{background:var(--mint)}.y{background:var(--amber)}.r{background:var(--red)}
+.actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:16px}
+button{cursor:pointer;border:0;border-radius:14px;padding:15px 12px;font-size:16px;font-weight:800;transition:transform .08s,filter .15s}button:hover{filter:brightness(1.1)}button:active{transform:scale(.98)}button:disabled{opacity:.45;cursor:not-allowed}
+.buy{background:var(--mint);color:#05281b}.skip{background:#232c63;color:var(--ink);border:1px solid var(--line)}.flag{background:var(--red);color:#2b060d}
+.feedback{min-height:54px;margin-top:14px;border-radius:14px;padding:13px 15px;background:rgba(7,11,29,.6);border:1px dashed var(--line);color:var(--muted);line-height:1.45}.feedback b{color:var(--ink)}
+h2{margin:0 0 10px;font-size:18px}.muted{color:var(--muted);line-height:1.55;font-size:14px}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.badge{border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;background:rgba(7,11,29,.5);opacity:.38}.badge.on{opacity:1;border-color:var(--mint)}.badge .ic{font-size:26px}.badge small{display:block;color:var(--muted);margin-top:4px;font-size:11px;line-height:1.3}
+.log{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px;font-size:13px;color:var(--muted)}.log li{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:rgba(7,11,29,.45)}
+.start{width:100%;background:linear-gradient(90deg,var(--mint),var(--violet));color:#071022;margin-top:14px}
+footer{color:var(--muted);font-size:13px;margin-top:22px;line-height:1.6}
+.kbd{background:#0a1030;border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:1px 7px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo"><div class="mark">S</div><div>
+    <h1>Rug Radar Arena</h1>
+    <div class="sub">Play the market. Keep your wallet. A safety-first trading game on Solana.</div>
+  </div></div>
+  <div class="pill">Fake balance only. <b>No real money. No wallet needed to play.</b></div>
+</header>
+
+<div class="grid">
+<section class="card">
+  <div class="stats">
+    <div class="stat"><small>Paper balance</small><strong id="balance">1,000</strong> USDC</div>
+    <div class="stat"><small>Round</small><strong id="round">0 / 8</strong></div>
+    <div class="stat"><small>Score</small><strong id="score">0</strong></div>
+    <div class="stat"><small>Streak</small><strong id="streak">0</strong></div>
+  </div>
+  <div class="bar"><i id="timer"></i></div>
+  <div class="muted" id="timerText">Each token gives you 12 seconds. Read the signals, then decide.</div>
+
+  <div class="token" id="tokenCard">
+    <div class="thead">
+      <div><div class="tname" id="tName">Ready when you are</div><div class="ticker" id="tTicker">$RADAR</div>
+      <div class="pitch" id="tPitch">Eight tokens will trend in real time. Some are legit, some are traps. Buy the clean ones, skip the noise, flag the rugs.</div></div>
+      <div class="price"><strong id="tPrice">$0.0000</strong><div class="delta" id="tDelta">live feed idle</div></div>
+    </div>
+    <canvas id="chart" width="900" height="220"></canvas>
+    <div class="signals" id="signals"></div>
+  </div>
+
+  <div class="actions">
+    <button class="buy" id="buyBtn" disabled>Buy 100 paper USDC</button>
+    <button class="skip" id="skipBtn" disabled>Skip</button>
+    <button class="flag" id="flagBtn" disabled>Flag as rug</button>
+  </div>
+  <div class="feedback" id="feedback"><b>How scoring works:</b> correct calls earn points and protect your paper balance. Buying a rug hurts. Flagging a real rug pays a bounty. Keys: <span class="kbd">B</span> buy, <span class="kbd">S</span> skip, <span class="kbd">F</span> flag.</div>
+  <button class="start" id="startBtn">Start the arena</button>
+</section>
+
+<aside>
+  <section class="card">
+    <h2>Safety badges to collect</h2>
+    <div class="muted">Badges are the collectibles. Earn them with good calls, not with deposits.</div>
+    <div class="badges" id="badges"></div>
+  </section>
+  <section class="card" style="margin-top:18px">
+    <h2>Round log</h2>
+    <ul class="log" id="log"><li>No rounds yet. Your calls will appear here with the lesson behind each token.</li></ul>
+  </section>
+  <section class="card" style="margin-top:18px">
+    <h2>Built for real-time Solana</h2>
+    <div class="muted">This MVP runs fully in the browser so anyone can demo it in seconds. The production path maps each mechanic to MagicBlock: Ephemeral Rollups for zero-fee, real-time round state, VRF for provably fair token draws and badge drops, and privacy for hidden hands in versus mode. See the README for the architecture.</div>
+  </section>
+</aside>
+</div>
+<footer>Rug Radar Arena is an educational game. Token names, prices, and signals in this demo are fictional teaching scenarios, not financial advice and not real assets. Built by Sarahhh Builds for Solana Blitz v11, theme Play the Market: Entertainment Finance.</footer>
+</div>
+
+<script>
+const TOKENS=[
+{name:"Solana Cat Reserve",ticker:"$SCAT",pitch:"A community cat coin with locked liquidity and a public treasury wallet.",price:.42,vol:.05,truth:"legit",move:.38,signals:[["Mint authority","Revoked","g"],["Liquidity","Locked for 12 months","g"],["Top 10 holders","18 percent of supply","g"],["Fee stack","0.3 percent swap fee, no hidden tax","g"]],lesson:"Clean setup: revoked mint, locked liquidity, spread holders. This is what a buyable chart looks like."},
+{name:"Moon Lambo Turbo",ticker:"$MLT",pitch:"Influencer launch promising 100x by Friday. Marketing wallet is very active.",price:1.85,vol:.16,truth:"rug",move:-.92,signals:[["Mint authority","Still active","r"],["Liquidity","Unlocked, 4,000 USD pool","r"],["Top 10 holders","71 percent of supply","r"],["Fee stack","12 percent sell tax","r"]],lesson:"Classic rug: active mint, tiny unlocked pool, concentrated holders, punitive sell tax. Flag it and take the bounty."},
+{name:"Quiet Stable Yield",ticker:"$QSY",pitch:"Boring savings token from a known team. Slow growth, clear docs.",price:1.02,vol:.015,truth:"legit",move:.12,signals:[["Mint authority","Revoked","g"],["Liquidity","Deep pool, locked","g"],["Top 10 holders","24 percent of supply","g"],["Fee stack","0.1 percent, disclosed","g"]],lesson:"Boring is beautiful. Deep liquidity and disclosed fees beat hype every time."},
+{name:"Copycat Jupiter",ticker:"$JUP2",pitch:"Looks like a famous aggregator token. The logo is almost identical.",price:.67,vol:.12,truth:"rug",move:-.85,signals:[["Mint address","Does not match the official site","r"],["Liquidity","Unlocked","r"],["Top 10 holders","58 percent of supply","r"],["Socials","Created 2 days ago","y"]],lesson:"Impersonation token. The ticker and logo mean nothing. The mint address is the identity, and this one does not match."},
+{name:"Seeker Game Gem",ticker:"$GEM",pitch:"In-game currency for a mobile game with real players and a public roadmap.",price:.09,vol:.08,truth:"legit",move:.27,signals:[["Mint authority","Revoked","g"],["Liquidity","Locked for 6 months","g"],["Top 10 holders","31 percent of supply","y"],["Utility","Spendable in a live game","g"]],lesson:"Real utility plus locked liquidity. Holder concentration is worth watching, but the setup is honest."},
+{name:"Free Airdrop Claim",ticker:"$CLAIM",pitch:"You won a surprise airdrop. Connect and sign to claim before the timer ends.",price:.25,vol:.2,truth:"rug",move:-.97,signals:[["Claim site","Asks for a blind signature","r"],["Mint authority","Active","r"],["Liquidity","Almost zero","r"],["Urgency","Countdown pressure","r"]],lesson:"Phishing pattern. Surprise airdrops plus blind signatures drain wallets. Never sign what you cannot read."},
+{name:"Data Dashboard DAO",ticker:"$DATA",pitch:"Governance token for an analytics tool. Treasury and votes are public.",price:2.4,vol:.04,truth:"legit",move:.18,signals:[["Mint authority","Revoked","g"],["Liquidity","Locked, healthy depth","g"],["Top 10 holders","27 percent of supply","g"],["Transparency","Public treasury reports","g"]],lesson:"Transparent treasury, public governance, locked liquidity. A calm, checkable project."},
+{name:"Guaranteed 5 Percent Daily",ticker:"$G5D",pitch:"Fixed daily returns, paid from new deposits. Referral bonuses for recruiters.",price:.5,vol:.1,truth:"rug",move:-.9,signals:[["Returns","Guaranteed, unrealistic","r"],["Liquidity","Controlled by the team","r"],["Top 10 holders","83 percent of supply","r"],["Model","Pays old users with new money","r"]],lesson:"Ponzi math. Guaranteed daily returns are the loudest red flag in crypto. Flag it."}
+];
+const BADGES=[["radar","Radar Eye","Flag 2 rugs"],["diamond","Diamond Hands","Buy 2 legit tokens"],["calm","Cool Head","Skip a trap token"],["streak","On Fire","3 correct calls in a row"],["vault","Vault Keeper","Finish above 1,000 paper USDC"],["perfect","Perfect Run","8 correct calls"]];
+let order=[],idx=-1,balance=1000,score=0,streak=0,correct=0,flags=0,buys=0,skipsTrap=0,timerId=null,tickId=null,timeLeft=12,series=[],cur=null,locked=true;
+const $=id=>document.getElementById(id);
+function fmt(n){return n.toLocaleString("en-US",{maximumFractionDigits:0})}
+function renderBadges(){const on={radar:flags>=2,diamond:buys>=2,calm:skipsTrap>=1,streak:streak>=3,vault:idx>=order.length&&balance>1000,perfect:correct===8};
+$("badges").innerHTML=BADGES.map(b=>`<div class="badge ${on[b[0]]?"on":""}"><div class="ic">${{radar:"◎",diamond:"◆",calm:"☮",streak:"♨",vault:"⬣",perfect:"★"}[b[0]]}</div><b>${b[1]}</b><small>${b[2]}</small></div>`).join("")}
+function stats(){$("balance").textContent=fmt(balance);$("round").textContent=Math.min(idx+1,8)+" / 8";$("score").textContent=score;$("streak").textContent=streak;renderBadges()}
+function draw(){const c=$("chart"),x=c.getContext("2d");x.clearRect(0,0,c.width,c.height);if(series.length<2)return;
+const mn=Math.min(...series),mx=Math.max(...series),pad=(mx-mn)*.15||.01;
+x.strokeStyle="#26306b";for(let i=1;i<4;i++){x.beginPath();x.moveTo(0,c.height*i/4);x.lineTo(c.width,c.height*i/4);x.stroke()}
+x.beginPath();series.forEach((p,i)=>{const px=i/(series.length-1)*c.width,py=c.height-((p-mn+pad)/(mx-mn+2*pad))*c.height;i?x.lineTo(px,py):x.moveTo(px,py)});
+x.strokeStyle=series[series.length-1]>=series[0]?"#3ef2b0":"#ff5d73";x.lineWidth=4;x.lineJoin="round";x.stroke();
+x.lineTo(c.width,c.height);x.lineTo(0,c.height);x.closePath();x.fillStyle="rgba(139,124,255,.16)";x.fill()}
+function setButtons(v){["buyBtn","skipBtn","flagBtn"].forEach(id=>$(id).disabled=!v);locked=!v}
+function next(){idx++;clearInterval(timerId);clearInterval(tickId);
+if(idx>=order.length){finish();return}
+cur=order[idx];series=[cur.price];timeLeft=12;
+$("tName").textContent=cur.name;$("tTicker").textContent=cur.ticker;$("tPitch").textContent=cur.pitch;
+$("signals").innerHTML=cur.signals.map(s=>`<div class="sig"><small>${s[0]}</small><span class="dot ${s[2]}"></span>${s[1]}</div>`).join("");
+$("feedback").innerHTML="<b>Read the signals.</b> Green is healthy, amber is caution, red is danger. Decide before the bar empties.";
+setButtons(true);stats();tickPrice();
+tickId=setInterval(tickPrice,450);
+timerId=setInterval(()=>{timeLeft-=.25;$("timer").style.width=(timeLeft/12*100)+"%";$("timerText").textContent=timeLeft.toFixed(0)+" seconds left in this round.";
+if(timeLeft<=0)decide("skip",true)},250)}
+function tickPrice(){const last=series[series.length-1];const drift=cur.move/26;const p=Math.max(.0001,last*(1+drift+(Math.random()-.5)*cur.vol));series.push(p);if(series.length>40)series.shift();
+$("tPrice").textContent="$"+p.toFixed(4);const d=(p/cur.price-1)*100;const el=$("tDelta");el.textContent=(d>=0?"+":"")+d.toFixed(1)+" percent this round";el.className="delta "+(d>=0?"up":"down");draw()}
+function decide(action,timeout=false){if(locked)return;setButtons(false);clearInterval(timerId);clearInterval(tickId);
+const legit=cur.truth==="legit";let pts=0,delta=0,verdict="";
+if(action==="buy"&&legit){pts=150;delta=Math.round(100*cur.move);buys++;verdict="Good buy."}
+else if(action==="buy"&&!legit){pts=-100;delta=Math.round(100*cur.move);verdict="You bought the trap."}
+else if(action==="flag"&&!legit){pts=200;delta=25;flags++;verdict="Rug flagged. Bounty paid."}
+else if(action==="flag"&&legit){pts=-50;verdict="False alarm. That one was legit."}
+else if(action==="skip"&&!legit){pts=80;skipsTrap++;verdict=timeout?"Time out, but skipping saved you.":"Smart skip."}
+else{pts=20;verdict="Safe skip, small opportunity cost."}
+const good=pts>=80;correct+=good?1:0;streak=good?streak+1:0;score+=pts;balance+=delta;
+$("feedback").innerHTML=`<b>${verdict}</b> ${cur.lesson} <b>${pts>=0?"+":""}${pts} points${delta?`, ${delta>=0?"+":""}${delta} paper USDC`:""}.</b>`;
+const li=document.createElement("li");li.textContent=`${cur.ticker} ${cur.name}: ${action}${timeout?" (timeout)":""} -> ${verdict} ${pts>=0?"+":""}${pts} pts`;
+const log=$("log");if(idx===0)log.innerHTML="";log.prepend(li);stats();
+setTimeout(next,3400)}
+function finish(){setButtons(false);$("timer").style.width="0%";$("timerText").textContent="Arena complete.";
+$("tName").textContent=balance>1000?"You beat the market":"The market wins this time";$("tTicker").textContent="$RADAR";
+$("tPitch").textContent=`Final paper balance ${fmt(balance)} USDC, score ${score}, ${correct} of 8 strong calls. In real markets the same checks protect real money: verify the mint, check liquidity locks, watch holder concentration, read the fee stack, never sign blind.`;
+$("signals").innerHTML="";$("feedback").innerHTML="<b>Share your result</b> and challenge a friend. Same seed, same tokens, better radar wins.";
+$("startBtn").textContent="Play again";$("startBtn").disabled=false;stats()}
+$("startBtn").onclick=()=>{order=[...TOKENS].sort(()=>Math.random()-.5);idx=-1;balance=1000;score=0;streak=0;correct=0;flags=0;buys=0;skipsTrap=0;$("log").innerHTML="";$("startBtn").disabled=true;$("startBtn").textContent="Arena running";next()};
+$("buyBtn").onclick=()=>decide("buy");$("skipBtn").onclick=()=>decide("skip");$("flagBtn").onclick=()=>decide("flag");
+document.addEventListener("keydown",e=>{if(locked)return;const k=e.key.toLowerCase();if(k==="b")decide("buy");if(k==="s")decide("skip");if(k==="f")decide("flag")});
+stats();series=[.42,.45,.44,.5,.55,.52,.6];draw();
+</script>
+</body>
+</html>
