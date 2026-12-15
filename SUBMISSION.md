@@ -6,7 +6,7 @@ Rug Radar Arena: Play the Market, Keep Your Wallet
 
 ## One-line description
 
-A real-time safety-first trading arena: ten rounds of ticking tokens, combo multipliers, badge packs to rip, boss rounds, and a rival leaderboard, teaching the checks that protect real wallets.
+A real-time safety-first trading arena steered by live SOL/USD from the MagicBlock Price Oracle inside an Ephemeral Rollup: ten rounds of ticking tokens, combo multipliers, badge packs to rip, boss rounds, and a rival leaderboard, teaching the checks that protect real wallets.
 
 ## Description for the submission form
 
@@ -14,7 +14,7 @@ Rug Radar Arena turns wallet safety into Entertainment Finance. Players start wi
 
 The demo runs in any browser with zero setup: no wallet, no deposits, no real money. That is the point. New Solana users can feel the speed and pressure of the market and build real safety instincts before real funds are at risk.
 
-MagicBlock path, stated honestly: the live demo includes a devnet proof panel that checks Solana devnet through the MagicBlock RPC, measures Ephemeral Rollup endpoint latency across Asia, EU, and US, and verifies the VRF program and oracle queue on devnet with explorer links, plus optional read-only wallet connect. Because VRF callbacks and rollup delegation require a deployed program that owns game state, the repo also ships that program under program/: a minimal Anchor program with initialize, delegate, VRF request and callback, record call, and commit-and-undelegate. Production rounds run inside an Ephemeral Rollup for zero-fee real-time play, VRF draws the deck and pack drops fairly, Private Ephemeral Rollups hide versus calls, session keys remove wallet popups, and badges settle to Solana as collectibles players own.
+MagicBlock integration, stated honestly: the live demo already runs on MagicBlock state. A Live Market Pulse reads real SOL/USD from the MagicBlock Price Oracle inside an Ephemeral Rollup every five seconds, verifies the oracle owner, and steers gameplay: risk-on pays +15% on correct buys, risk-off pays +15% bounty on correct rug flags, charts drift with live SOL momentum, and the deck seeds from live ER slot state. The demo also includes a devnet proof panel that checks Solana devnet through the MagicBlock RPC, measures Ephemeral Rollup endpoint latency across Asia, EU, and US, and verifies the VRF program and oracle queue on devnet with explorer links, plus optional read-only wallet connect. Because VRF callbacks and rollup delegation require a deployed program that owns game state, the repo also ships that program under program/: a minimal Anchor program with initialize, delegate, VRF request and callback, record call, and commit-and-undelegate. Production rounds run inside an Ephemeral Rollup for zero-fee real-time play, VRF draws the deck and pack drops fairly, Private Ephemeral Rollups hide versus calls, session keys remove wallet popups, and badges settle to Solana as collectibles players own.
 
 Built by Sarahhh Builds, building in public from zero on Solana.
 
@@ -32,7 +32,7 @@ Built by Sarahhh Builds, building in public from zero on Solana.
 - 8 to 22 seconds: Clean token drops, chart ticking. "Read the signals: mint revoked, liquidity locked, holders spread, fees honest. Buy." Combo and score pop, confetti on streak.
 - 22 to 36 seconds: Trap token. "Active mint, unlocked pool, 81 percent insider supply, hidden sell tax. Flag the rug." Bounty lands, lesson card shows.
 - 36 to 48 seconds: Badge pack modal. "Three correct calls earn a pack." Rip it open, reveal the badge, show the leaderboard moving and a boss round warning.
-- 48 to 60 seconds: Proof panel plus final rank. "The demo checks MagicBlock devnet live: rollup latency, VRF program, oracle queue. The Anchor program in the repo takes rounds fully onchain. Entertainment finance that makes wallets safer."
+- 48 to 60 seconds: Live pulse bar plus final rank. "That SOL price is live from the MagicBlock Price Oracle inside an Ephemeral Rollup, and it steers the arena: bonuses, chart drift, deck seed. The Anchor program in the repo takes rounds fully onchain. Entertainment finance that makes wallets safer."
 
 ## Submission checklist for James
 

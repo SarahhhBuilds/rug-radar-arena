@@ -6,6 +6,8 @@ Rug Radar Arena is a real-time, safety-first trading game built for Solana Blitz
 
 Play it: https://sarahhhbuilds.github.io/rug-radar-arena
 
+New in v3 (2026-12-15): a Live Market Pulse bar reads real SOL/USD from the MagicBlock Price Oracle inside an Ephemeral Rollup every five seconds. The live regime steers the game: risk-on pays +15% on correct buys, risk-off pays +15% bounty on correct rug flags, token charts drift with live SOL momentum, and the token deck is seeded from live ER slot state. Read-only, no wallet, no signing.
+
 ## The loop in ten seconds
 
 1. A token drops with a live chart and four signals: mint authority, liquidity lock, holder concentration, fee stack.
@@ -29,7 +31,7 @@ The v10 winners showed the bar: an instantly legible market loop, pack-ripping c
 
 ## Run the demo
 
-Open `index.html` in any browser. No build step, no dependencies. The game itself makes no network calls. The optional MagicBlock proof panel talks to devnet RPC endpoints, read-only.
+Open `index.html` in any browser. No build step, no dependencies. The Live Market Pulse and the optional proof panel talk to MagicBlock devnet ER and RPC endpoints, read-only. If the oracle is unreachable, the paper arena still plays.
 
 Optional local server:
 
@@ -44,6 +46,7 @@ python3 -m http.server 8000
 What runs today in the live demo:
 
 - Paper-mode arena, fully playable in seconds, no wallet needed.
+- Live Market Pulse: SOL/USD read from the MagicBlock Price Oracle feed account inside an Ephemeral Rollup (Asia, EU, US fallback, refreshed every five seconds). Feed accounts are delegated and only update inside the ER, so the game reads them there and verifies the oracle program owner before trusting the price. The regime, chart drift, market bonus, and deck seed all come from this live ER state.
 - A MagicBlock devnet proof panel: one click checks Solana devnet through the MagicBlock RPC, measures round-trip latency to the Asia, EU, and US Ephemeral Rollup endpoints, and verifies the VRF program and oracle queue accounts live on devnet, with explorer links.
 - Optional wallet connect that reads your devnet balance. Read-only, nothing signed or spent.
 
@@ -53,6 +56,7 @@ VRF is a request-and-callback system, and Ephemeral Rollup delegation needs a pr
 
 | Game mechanic | MagicBlock primitive | Why |
 |---|---|---|
+| Live SOL/USD regime, chart drift, market bonus, deck seed | Price Oracle inside an Ephemeral Rollup | Real market state that only updates inside the ER, steering gameplay today |
 | Round state, timer, actions, scoring | Ephemeral Rollups | Zero-fee, real-time transactions per call, committed back to Solana at round end |
 | Token draw order and pack drops | VRF | Provably fair randomness players can verify, no rigged decks |
 | Versus mode hidden calls | Private Ephemeral Rollups | Compete without revealing positions until the reveal phase |
@@ -62,6 +66,7 @@ VRF is a request-and-callback system, and Ephemeral Rollup delegation needs a pr
 
 Key devnet addresses used by the proof panel:
 
+- Price Oracle program: `PriCems5tHihc6UDXDjzjeawomAwBduWMGAi8ZUjppd`, SOL/USD feed: `ENYwebBThHzmzwPLAQvCucUTsjyfBSZdD9ViXksS4jPu` (read inside the ER, price at byte offset 73, exponent -8)
 - VRF program: `Vrf1RNUjXmQGjmQrQLvJHs9SNkvDJEsRVFPkfSQUwGz`
 - VRF oracle queue: `Cuj97ggrhhidhbu39TijNVqE74xvKJ69gDervRUXAxGh`
 - Delegation program: `DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh`

@@ -147,6 +147,13 @@ h1{font-size:30px;margin:0;letter-spacing:-.02em;background:linear-gradient(90de
 .final .score{font-size:clamp(52px,10vw,92px);font-weight:900;background:linear-gradient(90deg,var(--mint),var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
 .ranktitle{font-size:24px;font-weight:900;margin-top:8px}
 footer{color:var(--muted);font-size:13px;text-align:center;margin-top:34px;line-height:1.6}
+.pulse{margin-top:16px;border:1px solid var(--line);border-radius:16px;padding:12px 16px;background:linear-gradient(90deg,rgba(62,242,176,.09),rgba(56,225,255,.07),rgba(255,79,216,.08));display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+.pulse .dotlive{width:10px;height:10px;border-radius:50%;background:var(--amber);box-shadow:0 0 12px var(--amber);flex:none}
+.pulse.live .dotlive{background:var(--mint);box-shadow:0 0 14px var(--mint);animation:pulseGlow 1.8s ease-in-out infinite}
+.pulse b{font-size:17px}
+.pulse .regime{font-weight:900;letter-spacing:.06em;padding:4px 11px;border-radius:999px;background:rgba(5,6,15,.65);border:1px solid var(--line)}
+.pulse .meta{color:var(--muted);font-size:12px}
+.pulse a{color:var(--cyan)}
 .kbd{border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:1px 7px;font-size:12px;background:rgba(13,16,38,.9)}
 </style>
 </head>
@@ -157,10 +164,11 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:34px;line-
   <div class="logo"><div class="mark">S</div><div><h1>Rug Radar Arena</h1><div class="sub">Play the market. Keep your wallet.</div></div></div>
   <div class="pill">Solana Blitz v11 · <b>Entertainment Finance</b></div>
 </header>
+<div class="pulse" id="pulse"><span class="dotlive"></span><span>Live market pulse: <b id="pulse-price">connecting to MagicBlock ER oracle...</b></span><span class="regime" id="pulse-regime">SYNCING</span><span id="pulse-effect">SOL/USD from the MagicBlock Price Oracle inside an Ephemeral Rollup will steer this arena.</span><span class="meta" id="pulse-meta"></span></div>
 <section id="scr-menu" class="screen on">
   <div class="hero">
     <h2>Spot the rug<br><span class="g">before it</span> <span class="p">spots you.</span></h2>
-    <p>Ten rounds. Live ticking tokens. Four safety signals. Seconds to decide: buy the legit launch, skip the noise, or flag the rug and collect the bounty. Build combos, rip badge packs, survive the boss rounds, and climb the arena leaderboard. Paper money only, real lessons.</p>
+    <p>Ten rounds. Live ticking tokens. Four safety signals. Seconds to decide: buy the legit launch, skip the noise, or flag the rug and collect the bounty. Build combos, rip badge packs, survive the boss rounds, and climb the arena leaderboard. The live SOL/USD pulse above comes from the MagicBlock Price Oracle inside an Ephemeral Rollup and steers every round. Paper money only, real lessons.</p>
     <button class="bigbtn" id="btn-start">ENTER THE ARENA</button>
     <div class="howto">
       <div class="how"><div class="ic">📡</div><h3>Read the signals</h3><p>Mint authority, liquidity lock, holder concentration, fee stack. Green is calm, amber is a question, red is a warning siren.</p></div>
@@ -232,7 +240,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:34px;line-
 </section>
 <div class="card proof">
   <h3 style="margin:2px 0 8px">⚡ MagicBlock devnet proof panel <span style="color:var(--muted);font-size:13px">(optional, devnet only, no real funds)</span></h3>
-  <p>The arena runs instantly in paper mode. This panel checks the live MagicBlock devnet stack the production version settles on: Ephemeral Rollup endpoints, the VRF program and its oracle queue. Connect a wallet to see your devnet balance. Nothing here signs or spends anything.</p>
+  <p>The arena runs instantly in paper mode. The live pulse above already reads SOL/USD from the MagicBlock Price Oracle inside an Ephemeral Rollup. This panel checks the rest of the devnet stack the production version settles on: Ephemeral Rollup endpoints, the VRF program and its oracle queue. Connect a wallet to see your devnet balance. Nothing here signs or spends anything.</p>
   <button id="btn-wallet">Connect wallet (devnet)</button>
   <button id="btn-proof">Check ER + VRF status</button>
   <div class="proofout" id="proofout"></div>
@@ -293,8 +301,15 @@ const RIVALS=[
 
 /* ---------- State ---------- */
 let G=null;
+function seededShuffle(a,seed){
+  a=a.slice();let x=seed>>>0||1;
+  const next=()=>{x^=x<<13;x^=x>>>17;x^=x<<5;x>>>=0;return x/4294967296};
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(next()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+  return a;
+}
 function newGame(){
-  const deck=shuffle(TOKENS).slice(0,8);
+  const pulse=window.MBPulse;
+  const deck=(pulse&&pulse.seed?seededShuffle(TOKENS,pulse.seed):shuffle(TOKENS)).slice(0,8);
   deck.splice(4,0,pick(BOSSES));
   deck.push(pick(BOSSES));
   return{round:0,deck,score:0,bal:1000,lives:3,streak:0,bestStreak:0,correct:0,packsEarned:0,
@@ -377,7 +392,9 @@ function log(html){
 
 /* ---------- Round flow ---------- */
 function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on"));$(id).classList.add("on");scrollTo({top:0,behavior:"smooth"})}
-function startGame(){G=newGame();$("log").innerHTML="";show("scr-game");nextRound()}
+function startGame(){G=newGame();$("log").innerHTML="";show("scr-game");
+  if(window.MBPulse&&window.MBPulse.slot)log(`⚡ <b class='g'>Deck seeded from live ER state</b> · slot ${fmt(window.MBPulse.slot)} · SOL $${window.MBPulse.price.toFixed(2)} via MagicBlock Price Oracle (${window.MBPulse.region})`);
+  nextRound()}
 function nextRound(){
   if(G.round>=10||G.lives<=0)return finish();
   G.token=G.deck[G.round];G.locked=false;G.shieldArmed=false;
@@ -413,7 +430,9 @@ function ring(){
   $("ring").classList.toggle("danger",G.timeLeft<=3&&!G.locked);
 }
 function tickPrice(){
-  const drift=G.token.legit?rand(-.012,.02):rand(-.02,.026);
+  const pulse=window.MBPulse;
+  const bias=pulse?Math.max(-.006,Math.min(.006,pulse.changePct*.01)):0;
+  const drift=(G.token.legit?rand(-.012,.02):rand(-.02,.026))+bias;
   G.price=Math.max(G.price*(1+drift),.01);G.hist.push(G.price);
   if(G.hist.length>90)G.hist.shift();
   const d=(G.price/G.startPrice-1)*100;
@@ -446,6 +465,12 @@ function decide(action,timeout){
     const sigBadge={g:null};const reds=t.sig.filter(s=>s[2]==="r").length;
     if(action==="flag"&&reds>=3)awardBadge(pick(["mint","lock","whale","fee"]),false);
   }else G.streak=0;
+  const pulse=window.MBPulse;let marketBonus=0,marketNote="";
+  if(good&&pulse&&pts>0){
+    if(pulse.regime==="RISK-ON"&&action==="buy"){marketBonus=Math.round(pts*.15);marketNote="Risk-on tailwind: live SOL momentum paid +15% on this buy."}
+    if(pulse.regime==="RISK-OFF"&&action==="flag"){marketBonus=Math.round(pts*.15);marketNote="Risk-off bounty: flagging rugs pays +15% while live SOL slides."}
+  }
+  pts+=marketBonus;
   G.score=Math.max(G.score+pts,0);G.bal=Math.max(G.bal+balDelta,10);
   for(const r of G.rivals)r.score+=Math.round(rand(0,340)*r.skill*(boss?1.6:1));
   const arena=$("arena");
@@ -456,7 +481,7 @@ function decide(action,timeout){
   log(`<b class="${good?"g":cls==="bad"?"r":"a"}">R${G.round+1} ${action.toUpperCase()}</b> $${t.tick} · ${pts>=0?"+":""}${fmt(pts)} pts${balDelta?` · ${balDelta>0?"+":""}${fmt(balDelta)} USDC`:""}${boss?" · BOSS":""}`);
   const v=$("verdict");v.className="verdict on "+(good?"good":cls);
   $("v-title").textContent=title;
-  $("v-body").innerHTML=`<b>${t.legit?"Verdict: legit project.":"Verdict: rug trap."}</b> ${t.lesson}<br><b>${pts>=0?"+":""}${fmt(pts)} points</b> at combo x${m}${balDelta?`, paper balance ${balDelta>0?"+":""}${fmt(balDelta)} USDC`:""}. Streak: ${G.streak}.`;
+  $("v-body").innerHTML=`<b>${t.legit?"Verdict: legit project.":"Verdict: rug trap."}</b> ${t.lesson}${marketNote?`<br>⚡ ${marketNote}`:""}<br><b>${pts>=0?"+":""}${fmt(pts)} points</b> at combo x${m}${balDelta?`, paper balance ${balDelta>0?"+":""}${fmt(balDelta)} USDC`:""}. Streak: ${G.streak}.`;
   $("btn-next").textContent=G.round>=9||G.lives<=0?"SEE FINAL RESULTS":"NEXT ROUND →";
   hud();ring();
 }
@@ -604,6 +629,52 @@ $("btn-proof").addEventListener("click",async()=>{
   }catch(e){lines.push("⚠️ Could not verify VRF accounts, check explorer links in the README")}
   out.innerHTML=lines.join("<br>");
 });
+/* ---------- Live Market Pulse: MagicBlock Price Oracle read from inside an ER ----------
+   Feed accounts are delegated to Ephemeral Rollups and only update there, so this
+   reads SOL/USD from ER endpoints, never from the base layer. Read-only, no wallet. */
+const ORACLE={feed:"ENYwebBThHzmzwPLAQvCucUTsjyfBSZdD9ViXksS4jPu",
+  owner:"PriCems5tHihc6UDXDjzjeawomAwBduWMGAi8ZUjppd",priceOffset:73,exponent:-8,
+  regions:[["ER Asia",MB.erAsia],["ER EU",MB.erEu],["ER US",MB.erUs]]};
+window.MBPulse=null;
+const pulseHistory=[];
+function parseOraclePrice(b64){
+  const bin=atob(b64),bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  const raw=new DataView(bytes.buffer).getBigInt64(ORACLE.priceOffset,true);
+  return Number(raw)*Math.pow(10,ORACLE.exponent);
+}
+async function fetchPulse(){
+  for(const[region,url]of ORACLE.regions){
+    try{
+      const r=await rpc(url,"getAccountInfo",[ORACLE.feed,{encoding:"base64"}]);
+      const v=r.result&&r.result.value;
+      if(!v||v.owner!==ORACLE.owner)continue;
+      const price=parseOraclePrice(v.data[0]);
+      if(!(price>0))continue;
+      const now=Date.now();
+      pulseHistory.push({t:now,price});
+      while(pulseHistory.length&&now-pulseHistory[0].t>90000)pulseHistory.shift();
+      const ref=pulseHistory[0].price;
+      const changePct=(price/ref-1)*100;
+      const regime=changePct>=0.03?"RISK-ON":changePct<=-0.03?"RISK-OFF":"CHOP";
+      const slot=r.result.context?r.result.context.slot:null;
+      window.MBPulse={price,changePct,regime,region,slot,ms:r.ms,
+        seed:((slot||0)^Math.round(price*100000))>>>0};
+      $("pulse").classList.add("live");
+      $("pulse-price").textContent=`SOL $${price.toFixed(2)} (${changePct>=0?"+":""}${changePct.toFixed(3)}% live)`;
+      const reg=$("pulse-regime");reg.textContent=regime;
+      reg.style.color=regime==="RISK-ON"?"var(--mint)":regime==="RISK-OFF"?"var(--red)":"var(--amber)";
+      $("pulse-effect").textContent=regime==="RISK-ON"?"Tailwind active: correct BUY calls pay +15%, charts drift with live SOL.":
+        regime==="RISK-OFF"?"Headwind active: correct FLAG calls pay +15% bounty, charts drift with live SOL.":
+        "Chop regime: no market bonus, charts still drift with live SOL momentum.";
+      $("pulse-meta").innerHTML=`MagicBlock Price Oracle in ${region} · ${r.ms} ms · slot ${slot?fmt(slot):"n/a"} · <a href="${explorer(ORACLE.feed)}" target="_blank" rel="noopener">feed account</a>`;
+      return;
+    }catch(e){/* try next region */}
+  }
+  $("pulse-price").textContent="oracle unreachable, paper arena continues";
+  $("pulse-regime").textContent="OFFLINE";
+}
+fetchPulse();setInterval(fetchPulse,5000);
 $("btn-wallet").addEventListener("click",async()=>{
   const out=$("proofout");
   const provider=window.solana||window.phantom?.solana;
