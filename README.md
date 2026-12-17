@@ -52,9 +52,11 @@ What runs today in the live demo:
 - A MagicBlock devnet proof panel: one click checks Solana devnet through the MagicBlock RPC, measures round-trip latency to the Asia, EU, and US Ephemeral Rollup endpoints, and verifies the VRF program and oracle queue accounts live on devnet, with explorer links.
 - Optional wallet connect that reads your devnet balance. Read-only, nothing signed or spent.
 
-What needs deployment, and why:
+Deployed on devnet, with a full match proof:
 
-VRF is a request-and-callback system, and Ephemeral Rollup delegation needs a program that owns game state. There is no official browser-only VRF SDK, so a static page cannot honestly claim onchain rounds without a deployed program. That program ships in this repo under `program/`: a minimal Anchor program with `initialize_player`, `delegate`, `request_draw` (VRF), `consume_draw` (VRF callback), `record_call`, and `commit_and_undelegate`. Deploy it to devnet, set the program ID, and the frontend proof panel becomes the live round engine.
+VRF is a request-and-callback system, and Ephemeral Rollup delegation needs a program that owns game state, so that program ships in this repo under `program/` and is now deployed on devnet: a minimal Anchor program with `initialize_player`, `delegate`, `request_draw` (VRF), `consume_draw` (VRF callback), `record_call`, and `commit_and_undelegate`.
+Onchain match proof, run 2026-12-17 on Solana devnet: the Anchor program is deployed at [`3Ue3WgWh2p5VRY5Wb3EJFSHVpfCndw32xWcuEcgYTi6y`](https://explorer.solana.com/address/3Ue3WgWh2p5VRY5Wb3EJFSHVpfCndw32xWcuEcgYTi6y?cluster=devnet). A full match ran end to end: initialize_player on the base layer, delegate to the MagicBlock Asia Ephemeral Rollup validator, ten record_call rounds inside the rollup with scoring computed in-program, then commit_and_undelegate back to Solana. Final committed state: score 760, 3 correct calls, 1 badge, round 10. Delegate transaction: https://explorer.solana.com/tx/JP5LYA2GKpYd7SBCKCJTgLaxiiNFk9fUmVQbXkGaJj3VxP6PEvteJwVA1qJkJcc5N4vpaBaNc1stNaSAGqrn8Mm?cluster=devnet . Player account with the committed result: https://explorer.solana.com/address/CbBZNQbdf1F8FyfXQ8dgeejq9bLpBa7PotJzTxVv6vQA?cluster=devnet . Full transaction list in `proof.json`. Honest note: the devnet deployment currently sits on a free 0tx.io/draft lease through 2026-12-31, which fronts the devnet rent and holds upgrade authority during the lease; the program source in `program/` is ours and redeployable under our own authority.
+
 
 | Game mechanic | MagicBlock primitive | Why |
 |---|---|---|
@@ -77,7 +79,7 @@ Key devnet addresses used by the proof panel:
 
 ## Roadmap
 
-- Deploy `program/` to devnet, wire wallet rounds through the Ephemeral Rollup, show delegation status and VRF signatures in the UI.
+- Wire wallet rounds in the browser UI through the deployed devnet program, show delegation status and VRF signatures in the UI, and redeploy under our own upgrade authority after the devnet lease.
 - Versus mode: same VRF seed for both players, hidden calls via Private Ephemeral Rollups, reveal and settle onchain.
 - Daily arena: one shared seed per day, global leaderboard, streak seasons.
 - Real signal mode: pull live mint, liquidity, and holder data for real tokens and practice reading them with paper balance.

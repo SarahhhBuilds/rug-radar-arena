@@ -1,0 +1,40 @@
+{
+  "programId": "3Ue3WgWh2p5VRY5Wb3EJFSHVpfCndw32xWcuEcgYTi6y",
+  "playerPda": "CbBZNQbdf1F8FyfXQ8dgeejq9bLpBa7PotJzTxVv6vQA",
+  "authority": "6nTyn27tgTkJKZL2s834V6B3qPk4rkBGdNiQswbwN9UJ",
+  "arenaSeed": "20261217",
+  "validator": "MAS1Dt9qreoRMQ14YQuhg8UTZMMzDdKhmkZMECCzk57",
+  "erEndpoint": "https://devnet-as.magicblock.app",
+  "txs": {
+    "initialize": "3K5URbPQeUBA9nkn7SjpQ2Uzg7aMqnkLkiyjUabi8oG9rPcEf1jWV2Vo6KL1LLSco5ePLVFXU9YFQpNjD1uSm1PX",
+    "delegate": "JP5LYA2GKpYd7SBCKCJTgLaxiiNFk9fUmVQbXkGaJj3VxP6PEvteJwVA1qJkJcc5N4vpaBaNc1stNaSAGqrn8Mm",
+    "recordCall": [
+      "4zkwRoTcYgPfwx6Ng8vHHy8xVhgxpPrwgp8dMWXSQWRBPJDQvSR6x6FUkR3uFYWLT8F1earUtMtsXLUoDaXosFi",
+      "2YoTB3NVpmyrumeDiSXEUo5PZmyreGJ21AiuciH44PJu5ckV5BreCzx42WEL2gx5HhZRY3LU8rzQ59d8UDkn82jT",
+      "2sJ8wAacAUHYZY4gZqd8efAX9GccmeFcaJafTHt4tmkkFbcTEDYzHAJAVGY5pKs9xMv6Vk1TELePGmpbEMXySwN1",
+      "4yWRXapKptJ9gYkx5FDL5JkBZvmN1NT4tkyTS2RD923zMsmt7vhkBJhJY2oXWCu1LmccZrJ3MHsF5UmpvKUucKgJ",
+      "kXQKAN7LQJKvTg5RRrqZpoYootNpGjAN69UkhgzpSWxAs7j4Z26PQCj87WcTXsspqUr4JyJojLHWgsHAMASdFtz",
+      "4KmFK4gHq15XqaK762EkhC7woKm398CnkrJvJgtPtSDyGJXrKYp2vHj7XaBMisWaDHtqdo6QqySsV6JS8t3jyQNg",
+      "7w1ELmuj3NcYyDbp6dfDWqm9H9jPRYrJgabEsK7ivLe1NECxYMAmq1KNbZ5eD5QxMso91bcwWEa5vm4btAPdDcF",
+      "3kZxQsEDun72F194B9pz4VLGYPvcGt2uDQNmtUcJ6JrfpXNenJnMgHbSccZERxCo6WNqUT4DwvQuqMnotxhxpgaG",
+      "63cTLnhqyTXTcqLCDZcoB7L8xagMArgH2gxCq8gR34ZQmMGaFjMfM5nQQMUjuJx4jni1ZwWDgfZFn56nNc99AQos",
+      "36BtJeeStD4CCXbGqiLrfWB1KyjpEzn7bnPDWNRTFFst25fZ9iHBBUYWynkhjhQrVcQQNM8smSePEVEYR3QnEJXR"
+    ],
+    "commitAndUndelegateEr": "536B5V2W7BT1gRDbK3RPzXNWRcqgA74jNtPtpwYiZKZb7Zeqtf6aeJLCahGf5KnJERipbw8r8xSYtHKfEwoj7fZf"
+  },
+  "finalState": {
+    "seed": "20261217",
+    "score": "760",
+    "streak": 1,
+    "correct": 3,
+    "badges": 1,
+    "round": 10,
+    "lastRisk": 70,
+    "lastCorrect": 1
+  },
+  "explorer": {
+    "program": "https://explorer.solana.com/address/3Ue3WgWh2p5VRY5Wb3EJFSHVpfCndw32xWcuEcgYTi6y?cluster=devnet",
+    "player": "https://explorer.solana.com/address/CbBZNQbdf1F8FyfXQ8dgeejq9bLpBa7PotJzTxVv6vQA?cluster=devnet",
+    "delegateTx": "https://explorer.solana.com/tx/JP5LYA2GKpYd7SBCKCJTgLaxiiNFk9fUmVQbXkGaJj3VxP6PEvteJwVA1qJkJcc5N4vpaBaNc1stNaSAGqrn8Mm?cluster=devnet"
+  }
+}
