@@ -2,15 +2,17 @@
 
 Play the market. Keep your wallet.
 
-Rug Radar Arena is a real-time, safety-first trading game built for Solana Blitz v11, theme Play the Market: Entertainment Finance. Ten rounds, live ticking tokens, four safety signals per token, and seconds to decide: buy the legit launch, skip the noise, or flag the rug and collect the bounty. Chain combos for score multipliers, rip badge packs for collectibles and power-ups, survive two boss rounds, and climb the arena leaderboard against five rival traders. Paper money only, real lessons, zero setup.
+Rug Radar Arena is a real-time, safety-first trading game built for Solana Blitz v11, theme Play the Market: Entertainment Finance. Ten rounds, live ticking tokens, five safety signals per token, and seconds to decide: buy the legit launch, skip the noise, or flag the rug and collect the bounty. Chain combos for score multipliers, rip badge packs for collectibles and power-ups, survive two boss rounds, and climb the arena leaderboard against five rival traders. Paper money only, real lessons, zero setup.
 
 Play it: https://sarahhhbuilds.github.io/rug-radar-arena
+
+New in v4 (2026-12-16): a fifth safety signal, wallet exposure, asks what each trade reveals about you. Flagging a rug with red wallet exposure pays a +10% Ghost bonus and earns the Ghost Wallet badge, tying the lesson to Private Ephemeral Rollups, which hide versus calls until reveal. Safety has two sides: avoid the trap, and avoid exposing your own money trail.
 
 New in v3 (2026-12-15): a Live Market Pulse bar reads real SOL/USD from the MagicBlock Price Oracle inside an Ephemeral Rollup every five seconds. The live regime steers the game: risk-on pays +15% on correct buys, risk-off pays +15% bounty on correct rug flags, token charts drift with live SOL momentum, and the token deck is seeded from live ER slot state. Read-only, no wallet, no signing.
 
 ## The loop in ten seconds
 
-1. A token drops with a live chart and four signals: mint authority, liquidity lock, holder concentration, fee stack.
+1. A token drops with a live chart and five signals: mint authority, liquidity lock, holder concentration, fee stack, and wallet exposure.
 2. The countdown ring burns down. Buy, skip, or flag before it hits zero.
 3. Correct calls stack a combo multiplier up to x5 and pay speed bonuses. Wrong buys cost paper balance and a life.
 4. Every three correct calls earns a badge pack. Rip it open for a collectible safety badge or a power-up.
@@ -22,10 +24,10 @@ Power-ups: Shield blocks one rug loss, Scanner highlights the weakest signal, Fr
 ## Why it fits Entertainment Finance
 
 - Trade: buy, skip, or flag live ticking tokens against the clock, with combo multipliers and speed bonuses.
-- Collect: six safety badges with rarity energy, earned by skill and ripped from packs, designed as onchain collectibles.
-- Compete: live rival leaderboard that moves every round, boss rounds, streaks, and a shareable final rank.
+- Collect: seven safety badges with rarity energy, earned by skill and ripped from packs, designed as onchain collectibles.
+- Compete: live rival leaderboard that moves every round, boss rounds, streaks, a shareable final rank, and an arena code seeded from live ER state so friends can face the exact same deck through a challenge link.
 - Own: badges, score, and season results are designed to settle to Solana so players own their achievements.
-- Learn: every round teaches one real wallet-safety check, including mint address identity, liquidity locks, holder concentration, sell taxes, impersonation tokens, blind signatures, and Ponzi math.
+- Learn: every round teaches one real wallet-safety check, including mint address identity, liquidity locks, holder concentration, sell taxes, impersonation tokens, blind signatures, Ponzi math, and wallet exposure.
 
 The v10 winners showed the bar: an instantly legible market loop, pack-ripping collectibles, and MagicBlock primitives that feel necessary. Rug Radar Arena combines all three: trade against the clock, rip packs, and verify the stack live.
 

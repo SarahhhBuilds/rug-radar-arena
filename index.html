@@ -80,6 +80,7 @@ h1{font-size:30px;margin:0;letter-spacing:-.02em;background:linear-gradient(90de
 .dot.a{background:var(--amber);box-shadow:0 0 12px var(--amber)}
 .dot.r{background:var(--red);box-shadow:0 0 14px var(--red)}
 .sig.scanned{transform:scale(1.03);box-shadow:0 0 0 2px var(--cyan),0 0 24px rgba(56,225,255,.55)}
+.sig.exposure{grid-column:1/-1;border-color:rgba(139,124,255,.65);background:linear-gradient(90deg,rgba(139,124,255,.16),rgba(13,16,38,.75))}
 .controls{display:flex;gap:12px;margin-top:18px;align-items:center;flex-wrap:wrap}
 .act{flex:1;min-width:130px;border:0;cursor:pointer;padding:17px 10px;border-radius:16px;font-size:18px;font-weight:900;letter-spacing:.03em;color:#07051a;transition:transform .12s,filter .12s}
 .act:hover{transform:translateY(-2px);filter:brightness(1.12)}
@@ -168,10 +169,10 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:34px;line-
 <section id="scr-menu" class="screen on">
   <div class="hero">
     <h2>Spot the rug<br><span class="g">before it</span> <span class="p">spots you.</span></h2>
-    <p>Ten rounds. Live ticking tokens. Four safety signals. Seconds to decide: buy the legit launch, skip the noise, or flag the rug and collect the bounty. Build combos, rip badge packs, survive the boss rounds, and climb the arena leaderboard. The live SOL/USD pulse above comes from the MagicBlock Price Oracle inside an Ephemeral Rollup and steers every round. Paper money only, real lessons.</p>
+    <p>Ten rounds. Live ticking tokens. Five safety signals. Seconds to decide: buy the legit launch, skip the noise, or flag the rug and collect the bounty. Build combos, rip badge packs, survive the boss rounds, and climb the arena leaderboard. The live SOL/USD pulse above comes from the MagicBlock Price Oracle inside an Ephemeral Rollup and steers every round. Paper money only, real lessons.</p>
     <button class="bigbtn" id="btn-start">ENTER THE ARENA</button>
     <div class="howto">
-      <div class="how"><div class="ic">📡</div><h3>Read the signals</h3><p>Mint authority, liquidity lock, holder concentration, fee stack. Green is calm, amber is a question, red is a warning siren.</p></div>
+      <div class="how"><div class="ic">📡</div><h3>Read the signals</h3><p>Mint authority, liquidity lock, holder concentration, fee stack, and wallet exposure: what the trade reveals about you. Green is calm, amber is a question, red is a warning siren.</p></div>
       <div class="how"><div class="ic">🔥</div><h3>Chain the combo</h3><p>Correct calls stack a streak multiplier up to x5. Speed pays bonus points. Boss rounds pay double and bite harder.</p></div>
       <div class="how"><div class="ic">🎴</div><h3>Rip the packs</h3><p>Every three correct calls earns a badge pack. Rip it open for collectible safety badges and power-ups: Shield, Scanner, Freeze.</p></div>
     </div>
@@ -266,22 +267,22 @@ function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor
 
 /* ---------- Token scenarios: legit launches vs rug traps ---------- */
 const TOKENS=[
-{name:"Orbit Pay",tick:"ORBP",icon:"🛰️",hue:160,legit:true,rarity:"rare",pitch:"QR payments for travelers, live product, doxxed team, audited contracts.",sig:[["Mint authority","Revoked","g"],["Liquidity lock","12 months","g"],["Top 10 holders","18%","g"],["Fee stack","0.3% flat","g"]],lesson:"Clean sweep: revoked mint, locked liquidity, spread holders, honest fees. This is what a real launch looks like."},
-{name:"MoonFrog Turbo",tick:"MFROG2",icon:"🐸",hue:280,legit:false,rarity:"common",pitch:"1000x guaranteed, presale ends in 10 minutes, trust the frog.",sig:[["Mint authority","Active, 1 wallet","r"],["Liquidity lock","None","r"],["Top 10 holders","81%","r"],["Fee stack","Hidden 12% sell","r"]],lesson:"Active mint plus unlocked liquidity plus 81 percent insider supply. The dev can print, dump, and vanish in one block."},
-{name:"Sprout Save",tick:"SPRT",icon:"🌱",hue:130,legit:true,rarity:"common",pitch:"Round-up savings app, spare change into stablecoins, withdrawals anytime.",sig:[["Mint authority","Revoked","g"],["Liquidity lock","6 months","g"],["Top 10 holders","24%","g"],["Fee stack","0.25% shown","g"]],lesson:"Boring signals are good signals. Plain fees, locked liquidity, no supply tricks."},
-{name:"Solana Official Airdrop",tick:"SOL-AIR",icon:"🎁",hue:45,legit:false,rarity:"epic",pitch:"Claim your free SOL, connect wallet and sign to verify eligibility.",sig:[["Mint authority","Unknown mint","r"],["Liquidity lock","No pool","r"],["Top 10 holders","100%","r"],["Fee stack","Asks blind sign","r"]],lesson:"Impersonation classic: official-sounding name, unknown mint, and a blind signature request. Real airdrops never ask you to sign blind."},
-{name:"Glyf Keys",tick:"GLYF",icon:"⌨️",hue:200,legit:true,rarity:"rare",pitch:"Send crypto from your keyboard, keys never leave your wallet, privacy policy public.",sig:[["Mint authority","Revoked","g"],["Liquidity lock","9 months","g"],["Top 10 holders","21%","g"],["Fee stack","0.2% shown","g"]],lesson:"Never holds keys is the right architecture, and the token signals back the story up."},
-{name:"YieldYeti 4000%",tick:"YETI",icon:"🦍",hue:320,legit:false,rarity:"rare",pitch:"4000% APY from our secret arbitrage bot, deposits locked 30 days.",sig:[["Mint authority","Multisig, unverified","a"],["Liquidity lock","30 days","a"],["Top 10 holders","57%","r"],["Fee stack","20% exit fee","r"]],lesson:"Ponzi math: 4000 percent APY needs new deposits to pay old ones. The exit fee is the tell."},
-{name:"Pixel Island",tick:"PIXEL",icon:"🏝️",hue:190,legit:true,rarity:"common",pitch:"Playable mining game, practice mode free, live mode risks disclosed upfront.",sig:[["Mint authority","Revoked","g"],["Liquidity lock","6 months","g"],["Top 10 holders","29%","a"],["Fee stack","1% shown","g"]],lesson:"One amber is fine when the rest is clean and risks are disclosed. Judgement beats paranoia."},
-{name:"SafeMoon Solana",tick:"SAFEM",icon:"🌙",hue:260,legit:false,rarity:"common",pitch:"The safest token on Solana, reflections for holders, marketing wallet doxxed-ish.",sig:[["Mint authority","Active","r"],["Liquidity lock","Burned, unverifiable","a"],["Top 10 holders","64%","r"],["Fee stack","10% tax, mutable","r"]],lesson:"Safe in the name, mutable tax in the code. A fee the dev can change is a fee that will change."},
-{name:"Envelope Mail",tick:"ENVL",icon:"✉️",hue:230,legit:true,rarity:"epic",pitch:"Encrypted balances and gift links, honest limits in the docs, no untraceable hype.",sig:[["Mint authority","Revoked","g"],["Liquidity lock","12 months","g"],["Top 10 holders","16%","g"],["Fee stack","0.15% flat","g"]],lesson:"Privacy tech explained with honest limits, plus textbook token hygiene. Buyable."},
-{name:"ElonSol AI",tick:"ESAI",icon:"🤖",hue:0,legit:false,rarity:"legendary",pitch:"Elon plus AI plus Solana, celebrity retweet screenshot, listing tomorrow.",sig:[["Mint authority","Active","r"],["Liquidity lock","2 weeks","a"],["Top 10 holders","73%","r"],["Fee stack","8% sell tax","r"]],lesson:"Celebrity name, AI buzzword, insider supply. Hype is not a signal, concentration is."},
-{name:"Seeker Tracker",tick:"TRACK",icon:"📊",hue:175,legit:true,rarity:"rare",pitch:"dApp store analytics with a public API, shipping weekly, revenue visible.",sig:[["Mint authority","Revoked","g"],["Liquidity lock","8 months","g"],["Top 10 holders","26%","a"],["Fee stack","0.3% shown","g"]],lesson:"Real users, public data, clean token. The amber holder share is worth watching, not fleeing."},
-{name:"BridgeBoost x50",tick:"BBOOST",icon:"🌉",hue:20,legit:false,rarity:"epic",pitch:"Leveraged bridge points, deposit SOL to unlock 50x rewards, hurry.",sig:[["Mint authority","Proxy upgradeable","r"],["Liquidity lock","None","r"],["Top 10 holders","69%","r"],["Fee stack","Fees in fine print","r"]],lesson:"Deposit to unlock rewards is the oldest trap in the book. Upgradeable proxy means rules can change after you deposit."}
+{name:"Orbit Pay",tick:"ORBP",icon:"🛰️",hue:160,legit:true,rarity:"rare",pitch:"QR payments for travelers, live product, doxxed team, audited contracts.",sig:[["Mint authority","Revoked","g"],["Liquidity lock","12 months","g"],["Top 10 holders","18%","g"],["Fee stack","0.3% flat","g"],["Wallet exposure","Fresh wallet friendly","g"]],lesson:"Clean sweep: revoked mint, locked liquidity, spread holders, honest fees. This is what a real launch looks like."},
+{name:"MoonFrog Turbo",tick:"MFROG2",icon:"🐸",hue:280,legit:false,rarity:"common",pitch:"1000x guaranteed, presale ends in 10 minutes, trust the frog.",sig:[["Mint authority","Active, 1 wallet","r"],["Liquidity lock","None","r"],["Top 10 holders","81%","r"],["Fee stack","Hidden 12% sell","r"],["Wallet exposure","Main wallet doxxed to enter","r"]],lesson:"Active mint plus unlocked liquidity plus 81 percent insider supply. The dev can print, dump, and vanish in one block."},
+{name:"Sprout Save",tick:"SPRT",icon:"🌱",hue:130,legit:true,rarity:"common",pitch:"Round-up savings app, spare change into stablecoins, withdrawals anytime.",sig:[["Mint authority","Revoked","g"],["Liquidity lock","6 months","g"],["Top 10 holders","24%","g"],["Fee stack","0.25% shown","g"],["Wallet exposure","Browse with no wallet connect","g"]],lesson:"Boring signals are good signals. Plain fees, locked liquidity, no supply tricks."},
+{name:"Solana Official Airdrop",tick:"SOL-AIR",icon:"🎁",hue:45,legit:false,rarity:"epic",pitch:"Claim your free SOL, connect wallet and sign to verify eligibility.",sig:[["Mint authority","Unknown mint","r"],["Liquidity lock","No pool","r"],["Top 10 holders","100%","r"],["Fee stack","Asks blind sign","r"],["Wallet exposure","Connect main wallet and sign","r"]],lesson:"Impersonation classic: official-sounding name, unknown mint, and a blind signature request. Real airdrops never ask you to sign blind."},
+{name:"Glyf Keys",tick:"GLYF",icon:"⌨️",hue:200,legit:true,rarity:"rare",pitch:"Send crypto from your keyboard, keys never leave your wallet, privacy policy public.",sig:[["Mint authority","Revoked","g"],["Liquidity lock","9 months","g"],["Top 10 holders","21%","g"],["Fee stack","0.2% shown","g"],["Wallet exposure","Keys local, no tracking","g"]],lesson:"Never holds keys is the right architecture, and the token signals back the story up."},
+{name:"YieldYeti 4000%",tick:"YETI",icon:"🦍",hue:320,legit:false,rarity:"rare",pitch:"4000% APY from our secret arbitrage bot, deposits locked 30 days.",sig:[["Mint authority","Multisig, unverified","a"],["Liquidity lock","30 days","a"],["Top 10 holders","57%","r"],["Fee stack","20% exit fee","r"],["Wallet exposure","Deposit wallet fully tracked","r"]],lesson:"Ponzi math: 4000 percent APY needs new deposits to pay old ones. The exit fee is the tell."},
+{name:"Pixel Island",tick:"PIXEL",icon:"🏝️",hue:190,legit:true,rarity:"common",pitch:"Playable mining game, practice mode free, live mode risks disclosed upfront.",sig:[["Mint authority","Revoked","g"],["Liquidity lock","6 months","g"],["Top 10 holders","29%","a"],["Fee stack","1% shown","g"],["Wallet exposure","Public leaderboard wallet","a"]],lesson:"One amber is fine when the rest is clean and risks are disclosed. Judgement beats paranoia."},
+{name:"SafeMoon Solana",tick:"SAFEM",icon:"🌙",hue:260,legit:false,rarity:"common",pitch:"The safest token on Solana, reflections for holders, marketing wallet doxxed-ish.",sig:[["Mint authority","Active","r"],["Liquidity lock","Burned, unverifiable","a"],["Top 10 holders","64%","r"],["Fee stack","10% tax, mutable","r"],["Wallet exposure","Holder list farmed for spam drops","r"]],lesson:"Safe in the name, mutable tax in the code. A fee the dev can change is a fee that will change."},
+{name:"Envelope Mail",tick:"ENVL",icon:"✉️",hue:230,legit:true,rarity:"epic",pitch:"Encrypted balances and gift links, honest limits in the docs, no untraceable hype.",sig:[["Mint authority","Revoked","g"],["Liquidity lock","12 months","g"],["Top 10 holders","16%","g"],["Fee stack","0.15% flat","g"],["Wallet exposure","Encrypted, minimal metadata","g"]],lesson:"Privacy tech explained with honest limits, plus textbook token hygiene. Buyable."},
+{name:"ElonSol AI",tick:"ESAI",icon:"🤖",hue:0,legit:false,rarity:"legendary",pitch:"Elon plus AI plus Solana, celebrity retweet screenshot, listing tomorrow.",sig:[["Mint authority","Active","r"],["Liquidity lock","2 weeks","a"],["Top 10 holders","73%","r"],["Fee stack","8% sell tax","r"],["Wallet exposure","Whale wallet screenshot bait","a"]],lesson:"Celebrity name, AI buzzword, insider supply. Hype is not a signal, concentration is."},
+{name:"Seeker Tracker",tick:"TRACK",icon:"📊",hue:175,legit:true,rarity:"rare",pitch:"dApp store analytics with a public API, shipping weekly, revenue visible.",sig:[["Mint authority","Revoked","g"],["Liquidity lock","8 months","g"],["Top 10 holders","26%","a"],["Fee stack","0.3% shown","g"],["Wallet exposure","Read-only data, no custody","g"]],lesson:"Real users, public data, clean token. The amber holder share is worth watching, not fleeing."},
+{name:"BridgeBoost x50",tick:"BBOOST",icon:"🌉",hue:20,legit:false,rarity:"epic",pitch:"Leveraged bridge points, deposit SOL to unlock 50x rewards, hurry.",sig:[["Mint authority","Proxy upgradeable","r"],["Liquidity lock","None","r"],["Top 10 holders","69%","r"],["Fee stack","Fees in fine print","r"],["Wallet exposure","Deposit links all your wallets","r"]],lesson:"Deposit to unlock rewards is the oldest trap in the book. Upgradeable proxy means rules can change after you deposit."}
 ];
 const BOSSES=[
-{name:"FINAL BOSS: QuantumYield",tick:"QYLD",icon:"👹",hue:340,legit:false,rarity:"boss",pitch:"Institutional-grade AI yield, audited by a firm nobody can find, TVL screenshots only.",sig:[["Mint authority","Timelock, 1 hour","a"],["Liquidity lock","Vesting, cliff soon","a"],["Top 10 holders","48%","r"],["Fee stack","Performance fee, uncapped","r"]],lesson:"Boss rugs wear suits: almost-clean signals, one fatal concentration number, uncapped fees. Read every line."},
-{name:"FINAL BOSS: HonestChain",tick:"HNST",icon:"👑",hue:50,legit:true,rarity:"boss",pitch:"Slow, audited, boring, profitable. The crowd is asleep, the numbers are not.",sig:[["Mint authority","Revoked","g"],["Liquidity lock","24 months","g"],["Top 10 holders","12%","g"],["Fee stack","0.1% flat","g"]],lesson:"The hardest buy is the boring one. Perfect signals under boss pressure means trust the checklist, not the adrenaline."}
+{name:"FINAL BOSS: QuantumYield",tick:"QYLD",icon:"👹",hue:340,legit:false,rarity:"boss",pitch:"Institutional-grade AI yield, audited by a firm nobody can find, TVL screenshots only.",sig:[["Mint authority","Timelock, 1 hour","a"],["Liquidity lock","Vesting, cliff soon","a"],["Top 10 holders","48%","r"],["Fee stack","Performance fee, uncapped","r"],["Wallet exposure","KYC plus full wallet history","r"]],lesson:"Boss rugs wear suits: almost-clean signals, one fatal concentration number, uncapped fees, and a demand for your full wallet history. Read every line."},
+{name:"FINAL BOSS: HonestChain",tick:"HNST",icon:"👑",hue:50,legit:true,rarity:"boss",pitch:"Slow, audited, boring, profitable. The crowd is asleep, the numbers are not.",sig:[["Mint authority","Revoked","g"],["Liquidity lock","24 months","g"],["Top 10 holders","12%","g"],["Fee stack","0.1% flat","g"],["Wallet exposure","Fresh wallet, minimal metadata","g"]],lesson:"The hardest buy is the boring one. Perfect signals under boss pressure means trust the checklist, not the adrenaline."}
 ];
 const BADGES=[
 {id:"mint",ic:"🔏",name:"Mint Checker",desc:"Verify mint authority before anything else."},
@@ -289,7 +290,8 @@ const BADGES=[
 {id:"whale",ic:"🐋",name:"Whale Watcher",desc:"Holder concentration tells the real story."},
 {id:"fee",ic:"🧾",name:"Fee Reader",desc:"Read the whole fee stack, not the headline."},
 {id:"imp",ic:"🎭",name:"Impersonation Spotter",desc:"Official-sounding names prove nothing."},
-{id:"boss",ic:"👑",name:"Boss Slayer",desc:"Cleared a boss round with a correct call."}
+{id:"boss",ic:"👑",name:"Boss Slayer",desc:"Cleared a boss round with a correct call."},
+{id:"ghost",ic:"👻",name:"Ghost Wallet",desc:"Flagged a rug that wanted your main wallet. A fresh wallet reveals less."}
 ];
 const RIVALS=[
 {name:"DiamondHands_Dan",tag:"buys everything",skill:.45},
@@ -309,10 +311,12 @@ function seededShuffle(a,seed){
 }
 function newGame(){
   const pulse=window.MBPulse;
-  const deck=(pulse&&pulse.seed?seededShuffle(TOKENS,pulse.seed):shuffle(TOKENS)).slice(0,8);
+  const urlSeed=Number(new URLSearchParams(location.search).get("seed"))>>>0;
+  const seed=urlSeed||(pulse&&pulse.seed?pulse.seed:0);
+  const deck=(seed?seededShuffle(TOKENS,seed):shuffle(TOKENS)).slice(0,8);
   deck.splice(4,0,pick(BOSSES));
   deck.push(pick(BOSSES));
-  return{round:0,deck,score:0,bal:1000,lives:3,streak:0,bestStreak:0,correct:0,packsEarned:0,
+  return{round:0,deck,seed,seedSource:urlSeed?"challenge link":"live ER state",score:0,bal:1000,lives:3,streak:0,bestStreak:0,correct:0,packsEarned:0,
     powers:{shield:1,scan:1,freeze:1},badges:new Set(JSON.parse(localStorage.getItem("rr-badges")||"[]")),
     rivals:RIVALS.map(r=>({...r,score:Math.round(rand(0,300))})),
     token:null,price:0,startPrice:0,hist:[],timeLeft:0,timeTotal:0,tick:null,timer:null,locked:false,shieldArmed:false};
@@ -394,6 +398,7 @@ function log(html){
 function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on"));$(id).classList.add("on");scrollTo({top:0,behavior:"smooth"})}
 function startGame(){G=newGame();$("log").innerHTML="";show("scr-game");
   if(window.MBPulse&&window.MBPulse.slot)log(`⚡ <b class='g'>Deck seeded from live ER state</b> · slot ${fmt(window.MBPulse.slot)} · SOL $${window.MBPulse.price.toFixed(2)} via MagicBlock Price Oracle (${window.MBPulse.region})`);
+  if(G.seed)log(`🎯 <b class='a'>Arena code ${G.seed}</b> from ${G.seedSource}. Share the final score link and friends face the same deck.`);
   nextRound()}
 function nextRound(){
   if(G.round>=10||G.lives<=0)return finish();
@@ -409,7 +414,7 @@ function nextRound(){
   const rar=$("t-rarity");rar.textContent=boss?"☠️ BOSS ROUND · 2X POINTS":t.rarity.toUpperCase();rar.className="rarity r-"+t.rarity;
   $("t-ticker").textContent="$"+t.tick;$("t-ticker").style.color=`hsl(${t.hue},95%,72%)`;
   $("t-pitch").textContent=t.pitch;
-  $("signals").innerHTML=t.sig.map((s,i)=>`<div class="sig" id="sig-${i}"><div><small>${s[0]}</small><b>${s[1]}</b></div><span class="dot ${s[2]}"></span></div>`).join("");
+  $("signals").innerHTML=t.sig.map((s,i)=>`<div class="sig${i===4?" exposure":""}" id="sig-${i}"><div><small>${i===4?"👻 ":""}${s[0]}</small><b>${s[1]}</b></div><span class="dot ${s[2]}"></span></div>`).join("");
   $("verdict").className="verdict";
   ["btn-buy","btn-skip","btn-flag"].forEach(id=>$(id).disabled=false);
   hud();tickPrice();drawChart();
@@ -464,6 +469,7 @@ function decide(action,timeout){
     if(boss)awardBadge("boss",false);
     const sigBadge={g:null};const reds=t.sig.filter(s=>s[2]==="r").length;
     if(action==="flag"&&reds>=3)awardBadge(pick(["mint","lock","whale","fee"]),false);
+    if(action==="flag"&&t.sig[4]&&t.sig[4][2]==="r")awardBadge("ghost",false);
   }else G.streak=0;
   const pulse=window.MBPulse;let marketBonus=0,marketNote="";
   if(good&&pulse&&pts>0){
@@ -471,6 +477,14 @@ function decide(action,timeout){
     if(pulse.regime==="RISK-OFF"&&action==="flag"){marketBonus=Math.round(pts*.15);marketNote="Risk-off bounty: flagging rugs pays +15% while live SOL slides."}
   }
   pts+=marketBonus;
+  const exposure=t.sig[4];let ghostBonus=0,ghostNote="";
+  if(good&&action==="flag"&&exposure&&exposure[2]==="r"&&pts>0){
+    ghostBonus=Math.round(pts*.10);
+    ghostNote="Ghost bonus +10%: you flagged a trap that wanted your main wallet exposed. In production, a Private Ephemeral Rollup hides versus calls like this until reveal.";
+  }else if(action==="buy"&&!t.legit&&exposure&&exposure[2]==="r"){
+    ghostNote="Wallet exposure check failed too: your main wallet just joined their spam and phishing list. A fresh wallet reveals less.";
+  }
+  pts+=ghostBonus;
   G.score=Math.max(G.score+pts,0);G.bal=Math.max(G.bal+balDelta,10);
   for(const r of G.rivals)r.score+=Math.round(rand(0,340)*r.skill*(boss?1.6:1));
   const arena=$("arena");
@@ -481,7 +495,7 @@ function decide(action,timeout){
   log(`<b class="${good?"g":cls==="bad"?"r":"a"}">R${G.round+1} ${action.toUpperCase()}</b> $${t.tick} · ${pts>=0?"+":""}${fmt(pts)} pts${balDelta?` · ${balDelta>0?"+":""}${fmt(balDelta)} USDC`:""}${boss?" · BOSS":""}`);
   const v=$("verdict");v.className="verdict on "+(good?"good":cls);
   $("v-title").textContent=title;
-  $("v-body").innerHTML=`<b>${t.legit?"Verdict: legit project.":"Verdict: rug trap."}</b> ${t.lesson}${marketNote?`<br>⚡ ${marketNote}`:""}<br><b>${pts>=0?"+":""}${fmt(pts)} points</b> at combo x${m}${balDelta?`, paper balance ${balDelta>0?"+":""}${fmt(balDelta)} USDC`:""}. Streak: ${G.streak}.`;
+  $("v-body").innerHTML=`<b>${t.legit?"Verdict: legit project.":"Verdict: rug trap."}</b> ${t.lesson}${marketNote?`<br>⚡ ${marketNote}`:""}${ghostNote?`<br>👻 ${ghostNote}`:""}<br><b>${pts>=0?"+":""}${fmt(pts)} points</b> at combo x${m}${balDelta?`, paper balance ${balDelta>0?"+":""}${fmt(balDelta)} USDC`:""}. Streak: ${G.streak}.`;
   $("btn-next").textContent=G.round>=9||G.lives<=0?"SEE FINAL RESULTS":"NEXT ROUND →";
   hud();ring();
 }
@@ -536,7 +550,7 @@ function finish(){
   const title=G.lives<=0?"💀 Rugged out of the arena":rank===1?"👑 ARENA CHAMPION":rank<=3?"🏆 Podium finish":"📡 Radar calibrated";
   $("f-score").textContent=fmt(G.score);
   $("f-rank").textContent=title+" · Rank #"+rank+" of 6";
-  $("f-summary").textContent=`${G.correct} correct calls, best streak ${G.bestStreak}, paper balance ${fmt(G.bal)} USDC, ${G.badges.size} of ${BADGES.length} safety badges collected. Every rug you flagged here is a wallet you keep out there.`;
+  $("f-summary").textContent=`${G.correct} correct calls, best streak ${G.bestStreak}, paper balance ${fmt(G.bal)} USDC, ${G.badges.size} of ${BADGES.length} safety badges collected.${G.seed?` Arena code ${G.seed}: share it and friends face the same deck.`:""} Every rug you flagged here is a wallet you keep out there.`;
   renderLb($("lb-final"));
   const best=Number(localStorage.getItem("rr-best")||0);
   if(G.score>best)localStorage.setItem("rr-best",String(G.score));
@@ -571,7 +585,7 @@ $("pw-scan").addEventListener("click",()=>usePower("scan"));
 $("pw-freeze").addEventListener("click",()=>usePower("freeze"));
 $("btn-next").addEventListener("click",()=>{if(!maybePack())advance()});
 $("btn-share").addEventListener("click",async()=>{
-  const txt=`I scored ${fmt(G.score)} in Rug Radar Arena, flagged rugs, ripped badge packs and kept my paper wallet alive. Play the market, keep your wallet: sarahhhbuilds.github.io/rug-radar-arena #Solana #BuildInPublic`;
+  const txt=`I scored ${fmt(G.score)} in Rug Radar Arena, flagged rugs, ripped badge packs and kept my paper wallet alive. Same deck, beat my score: sarahhhbuilds.github.io/rug-radar-arena${G.seed?`?seed=${G.seed}`:""} #Solana #BuildInPublic`;
   try{await navigator.clipboard.writeText(txt);$("btn-share").textContent="COPIED ✓"}
   catch(e){$("btn-share").textContent=txt}
 });
