@@ -1,20 +1,24 @@
 [package]
 name = "rug-radar-arena"
-version = "0.2.0"
+version = "0.3.0"
+description = "Rug Radar Arena: safety-first trading game state on MagicBlock Ephemeral Rollups"
 edition = "2021"
 
 [lib]
 crate-type = ["cdylib", "lib"]
 name = "rug_radar_arena"
 
-[dependencies]
-anchor-lang = "0.31.1"
-ephemeral-rollups-sdk = { version = "0.8", features = ["anchor"] }
-ephemeral-vrf-sdk = "0.2"
-
 [features]
+default = []
+cpi = ["no-entrypoint"]
 no-entrypoint = []
 no-idl = []
 no-log-ix-name = []
-cpi = ["no-entrypoint"]
-default = []
+idl-build = ["anchor-lang/idl-build"]
+custom-heap = []
+custom-panic = []
+anchor-debug = []
+
+[dependencies]
+anchor-lang = { version = "1.0.2", features = ["init-if-needed"] }
+ephemeral-rollups-sdk = { version = "0.16.2", features = ["anchor", "vrf"] }
