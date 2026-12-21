@@ -6,6 +6,10 @@ Rug Radar Arena is a real-time, safety-first trading game built for Solana Blitz
 
 Play it: https://sarahhhbuilds.github.io/rug-radar-arena
 
+New in v6 (2026-12-18): badge pack draws are seeded by the live Ephemeral Rollup slot and oracle price at rip time. The reveal shows the pack seed, region, slot and SOL price, and every draw is recorded in the run receipt hash, so a draw can be replayed and checked. This is a checkable seed, not a VRF claim: the production path is a MagicBlock VRF callback, and the proof panel verifies the VRF program and queue on devnet.
+
+New in v5 (2026-12-17): a "verify in 30 seconds" card on the menu walks a judge through the live oracle pulse, the onchain devnet match proof and the demo video without hunting. The final screen now issues a run receipt: arena code, every call, score, streak, correct calls and badges, sealed with a SHA-256 hash in the same fields the devnet program records per match, ready to copy and share with the challenge link. Also fixed Freeze so using it consumes the power-up.
+
 New in v4 (2026-12-16): a fifth safety signal, wallet exposure, asks what each trade reveals about you. Flagging a rug with red wallet exposure pays a +10% Ghost bonus and earns the Ghost Wallet badge, tying the lesson to Private Ephemeral Rollups, which hide versus calls until reveal. Safety has two sides: avoid the trap, and avoid exposing your own money trail.
 
 New in v3 (2026-12-15): a Live Market Pulse bar reads real SOL/USD from the MagicBlock Price Oracle inside an Ephemeral Rollup every five seconds. The live regime steers the game: risk-on pays +15% on correct buys, risk-off pays +15% bounty on correct rug flags, token charts drift with live SOL momentum, and the token deck is seeded from live ER slot state. Read-only, no wallet, no signing.
@@ -15,7 +19,7 @@ New in v3 (2026-12-15): a Live Market Pulse bar reads real SOL/USD from the Magi
 1. A token drops with a live chart and five signals: mint authority, liquidity lock, holder concentration, fee stack, and wallet exposure.
 2. The countdown ring burns down. Buy, skip, or flag before it hits zero.
 3. Correct calls stack a combo multiplier up to x5 and pay speed bonuses. Wrong buys cost paper balance and a life.
-4. Every three correct calls earns a badge pack. Rip it open for a collectible safety badge or a power-up.
+4. Every three correct calls earns a badge pack, drawn from a seed taken from live ER slot and oracle price and shown on the reveal. Rip it open for a collectible safety badge or a power-up.
 5. Rounds 5 and 10 are boss rounds: trickier signals, double points, red alert arena.
 6. Final screen ranks you against the rival leaderboard with a shareable score.
 
